@@ -17,10 +17,9 @@ export default function Login() {
   return (
     <View style={styles.container}>
       <LoginImage />
-      <Text style={styles.title}>Esmée's boerderij diertjes</Text>
+      <Text style={styles.title}>Esmée's Boerderij Diertjes</Text>
 
       <View style={styles.formWrapper}>
-        {/* E-mailadres */}
         <View style={styles.inputGroup}>
           <Text style={styles.label}>E-mailadres</Text>
           <TextInput
@@ -31,7 +30,6 @@ export default function Login() {
           />
         </View>
 
-        {/* Wachtwoord */}
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Wachtwoord</Text>
           <View style={styles.passwordContainer}>

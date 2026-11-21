@@ -1,4 +1,7 @@
+import { Link } from "expo-router";
 import { Text, View, StyleSheet, Image, Pressable } from "react-native";
+import { type Bunny } from "@/Data/types";
+import { useState } from "react";
 
 const ProfileImage = () => {
   return (
@@ -41,6 +44,8 @@ const ReminderImage = () => {
 };
 
 export default function Index() {
+  const [bunny, setBunny] = useState<Bunny[]>([{ id: "1", name: "LeChonk" }]);
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -55,69 +60,62 @@ export default function Index() {
         <ProfileBanner />
       </View>
 
-      <Pressable
-        style={({ pressed }) => [
-          styles.CardStyle,
-          pressed && styles.cardPressed,
-        ]}
-      >
-        <CardImage />
-        <View style={styles.cardTextContainer}>
-          <Text style={styles.cardTitle}>Mijn Konijnen</Text>
-          <Text style={styles.cardSubtitle}>Bekijk he dieren of er toe</Text>
+      <Link href="/bunnies" style={styles.cardLink}>
+        <View style={styles.CardStyle}>
+          <CardImage />
+          <View style={styles.cardTextContainer}>
+            <Text style={styles.cardTitle}>Mijn Konijnen</Text>
+            <Text style={styles.cardSubtitle}>Bekijk he dieren of er toe</Text>
+          </View>
+          <View style={styles.chevronBadge}>
+            <Text style={styles.chevronText}>{"›"}</Text>
+          </View>
         </View>
-        <View style={styles.chevronBadge}>
-          <Text style={styles.chevronText}>{"›"}</Text>
-        </View>
-      </Pressable>
+      </Link>
 
-      <Pressable
-        style={({ pressed }) => [
-          styles.CardStyle,
-          pressed && styles.cardPressed,
-        ]}
-      >
-        <CardImage />
-        <View style={styles.cardTextContainer}>
-          <Text style={styles.cardTitle}>Notities</Text>
-          <Text style={styles.cardSubtitle}>Medicatie, voeding en meer</Text>
+      <Link href="/notes" style={styles.cardLink}>
+        <View style={styles.CardStyle}>
+          <CardImage />
+          <View style={styles.cardTextContainer}>
+            <Text style={styles.cardTitle}>Notities</Text>
+            <Text style={styles.cardSubtitle}>Medicatie, voeding en meer</Text>
+          </View>
+          <View style={styles.chevronBadge}>
+            <Text style={styles.chevronText}>{"›"}</Text>
+          </View>
         </View>
-        <View style={styles.chevronBadge}>
-          <Text style={styles.chevronText}>{"›"}</Text>
-        </View>
-      </Pressable>
+      </Link>
 
-      <Pressable
-        style={({ pressed }) => [
-          styles.CardStyle,
-          pressed && styles.cardPressed,
-        ]}
-      >
-        <CardImage />
-        <View style={styles.cardTextContainer}>
-          <Text style={styles.cardTitle}>Mijn Profiel</Text>
-          <Text style={styles.cardSubtitle}>Gegevens bekijken of aanpassen</Text>
+      <Link href="/profile" style={styles.cardLink}>
+        <View style={styles.CardStyle}>
+          <CardImage />
+          <View style={styles.cardTextContainer}>
+            <Text style={styles.cardTitle}>Mijn Profiel</Text>
+            <Text style={styles.cardSubtitle}>Gegevens bekijken of aanpassen</Text>
+          </View>
+          <View style={styles.chevronBadge}>
+            <Text style={styles.chevronText}>{"›"}</Text>
+          </View>
         </View>
-        <View style={styles.chevronBadge}>
-          <Text style={styles.chevronText}>{"›"}</Text>
-        </View>
-      </Pressable>
+      </Link>
 
-      <Pressable
-        style={({ pressed }) => [
-          styles.CardRemindStyle,
-          pressed && styles.cardPressed,
-        ]}
-      >
-        <ReminderImage />
-        <View style={styles.cardTextContainer}>
-          <Text style={styles.reminderTitle}>Herinnering</Text>
-          <Text style={styles.reminderSubtitle}>"Insert reminder"</Text>
-        </View>
-        <View style={styles.reminderChevronBadge}>
-          <Text style={styles.reminderChevronText}>{"›"}</Text>
-        </View>
-      </Pressable>
+      {bunny[0] && (
+        <Link
+          href={{ pathname: "/bunnies/[id]", params: { id: bunny[0].id } }}
+          style={styles.cardLink}
+        >
+          <View style={styles.CardRemindStyle}>
+            <ReminderImage />
+            <View style={styles.cardTextContainer}>
+              <Text style={styles.reminderTitle}>Herinnering</Text>
+              <Text style={styles.reminderSubtitle}>{bunny[0].name}</Text>
+            </View>
+            <View style={styles.reminderChevronBadge}>
+              <Text style={styles.reminderChevronText}>{"›"}</Text>
+            </View>
+          </View>
+        </Link>
+      )}
     </View>
   );
 }
@@ -176,7 +174,11 @@ const styles = StyleSheet.create({
     height: 135,
     borderRadius: 22,
   },
+  cardLink: {
+    width: "100%",
+  },
   CardStyle: {
+    width: "100%",
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: "#FFFFFF",
@@ -228,6 +230,7 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
   CardRemindStyle: {
+    width: "100%",
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: "#FFF9EE",
@@ -275,9 +278,5 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     color: "#B47814",
     lineHeight: 22,
-  },
-  cardPressed: {
-    opacity: 0.85,
-    transform: [{ scale: 0.985 }],
   },
 });
