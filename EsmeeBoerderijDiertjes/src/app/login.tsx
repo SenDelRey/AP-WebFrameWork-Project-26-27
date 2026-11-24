@@ -1,4 +1,6 @@
-import { useState } from "react";
+
+import { AuthContext } from "@/Context/AuthContext";
+import { useContext, useState } from "react";
 import { Text, View, StyleSheet, Image, TextInput, Pressable } from "react-native";
 
 const LoginImage = () => {
@@ -9,10 +11,27 @@ const LoginImage = () => {
       resizeMode="cover"
     />
   );
-};
+}
 
-export default function Login() {
+const Login = () => {
+  const { signIn, signUp } = useContext(AuthContext);
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState<boolean>(false);
   const [showPassword, setShowPassword] = useState(false);
+
+  const onSignIn = async () => {
+    setBusy(true);
+    setError(await signIn(email, password));
+    setBusy(false);
+  };
+
+  const onSignUp = async () => {
+    setBusy(true);
+    setError(await signUp(email, password));
+    setBusy(false);
+  };
 
   return (
     <View style={styles.container}>
@@ -27,6 +46,8 @@ export default function Login() {
             placeholder="naam@voorbeeld.be"
             keyboardType="email-address"
             autoCapitalize="none"
+            value={email}
+            onChangeText={(t) => setEmail(t)}
           />
         </View>
 
@@ -37,6 +58,8 @@ export default function Login() {
               style={styles.passwordInput}
               placeholder="********"
               secureTextEntry={!showPassword}
+              value={password}
+              onChangeText={(t) => setPassword(t)}
             />
             <Pressable onPress={() => setShowPassword((prev) => !prev)}>
               <Text style={styles.showText}>{showPassword ? "hide" : "show"}</Text>
@@ -49,16 +72,17 @@ export default function Login() {
         </View>
       </View>
 
-      <Pressable style={styles.loginBttn}>
+      <Pressable style={styles.loginBttn} onPress={onSignIn} disabled={busy}>
         <Text style={styles.loginBttnText}>Login</Text>
       </Pressable>
 
       <View style={styles.registerRow}>
         <Text>Nog geen account?</Text>
-        <Pressable>
+        <Pressable onPress={onSignUp} disabled={busy}>
           <Text style={styles.registerText}>Registreren</Text>
         </Pressable>
       </View>
+      {error && <Text style={styles.error}>{error}</Text>}
     </View>
   );
 }
@@ -163,4 +187,9 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     textDecorationLine: "underline",
   },
+  error: {
+    color: "red",
+  },
 });
+
+export default Login;

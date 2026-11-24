@@ -1,7 +1,8 @@
 import { Link } from "expo-router";
 import { Text, View, StyleSheet, Image, Pressable } from "react-native";
 import { type Bunny } from "@/Data/types";
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { AuthContext } from "@/Context/AuthContext";
 
 const ProfileImage = () => {
   return (
@@ -46,11 +47,15 @@ const ReminderImage = () => {
 export default function Index() {
   const [bunny, setBunny] = useState<Bunny[]>([{ id: "1", name: "LeChonk" }]);
 
+  // CHANGE THIS INTO A CONTEXT LATER ON SO ./PROFILE CAN SEE AND ADJUST IT
+  const { session } = useContext(AuthContext);
+  const name = session?.user.email ?? "";
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
         <View style={styles.headerTextGroup}>
-          <Text style={styles.welcomeTitle}>Welkom, "insert name"!</Text>
+          <Text style={styles.welcomeTitle}>Welkom, {name.split("@")[0]}!</Text>
           <Text style={styles.welcomeSubtitle}>Wat wil je doen?</Text>
         </View>
         <ProfileImage />
