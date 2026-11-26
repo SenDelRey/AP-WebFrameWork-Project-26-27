@@ -1,19 +1,23 @@
+import { useContext, useEffect, useState } from "react";
 import { Text, View, StyleSheet, ScrollView, Image, Pressable } from "react-native";
-
-const Bunnies = [
-  { id: "1", name: "LeChonk" },
-  { id: "2", name: "Bram" },
-  { id: "3", name: "Snuffel" },
-  { id: "4", name: "Pluis" },
-];
+import { DataContext } from "@/Context/DataContext";
+import { AuthContext } from "@/Context/AuthContext";
+import { supabase } from "@/lib/supabase";
+import type { Note, NoteCategory } from "@/Data/types";
 
 const ProfileImage = () => {
+  const { items } = useContext(DataContext);
+
   return (
     <>
-      {Bunnies.map((bunny) => (
+      {items.map((bunny) => (
         <Pressable key={bunny.id} style={styles.bunnyItem}>
           <Image
-            source={require("@/assets/images/placeholder.jpg")}
+            source={
+              bunny.image_url
+                ? { uri: bunny.image_url }
+                : require("@/assets/images/placeholder.jpg")
+            }
             style={styles.ProfileImage}
             resizeMode="cover"
           />
@@ -25,16 +29,75 @@ const ProfileImage = () => {
 };
 
 export default function Notes() {
+  const { session } = useContext(AuthContext);
+  const [notes, setNotes] = useState<Note[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+
+  const loadNotes = async () => {
+    setLoading(true);
+    try {
+      const { data, error } = await supabase
+        .from("notes")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error("Fout bij laden notities:", error.message);
+      } else {
+        setNotes((data as Note[]) || []);
+      }
+    } catch (err: any) {
+      console.error("Onverwachte fout:", err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadNotes();
+  }, [session?.user?.id]);
+
+  const addNote = async (
+    title: string,
+    content: string,
+    category: NoteCategory = "Algemeen",
+    bunnyId: string | null = null
+  ) => {
+    const { error } = await supabase.from("notes").insert([
+      {
+        user_id: session?.user?.id,
+        bunny_id: bunnyId,
+        title: title.trim(),
+        content: content.trim(),
+        category,
+      },
+    ]);
+
+    if (error) throw error;
+    await loadNotes();
+  };
+
+  const deleteNote = async (id: string) => {
+    const { error } = await supabase.from("notes").delete().eq("id", id);
+    if (error) throw error;
+    await loadNotes();
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
         <View style={styles.TitleAndImage}>
           <Text style={styles.title}>Notities</Text>
-          <Pressable><Image source={require("@/assets/images/lookingGlass.jpg")} style={styles.SearchImage}></Image></Pressable>
+          <Pressable>
+            <Image
+              source={require("@/assets/images/lookingGlass.jpg")}
+              style={styles.SearchImage}
+            />
+          </Pressable>
         </View>
         <Text style={styles.subtitle}>Zorg en herinneringen voor je beestjes</Text>
       </View>
-      
+
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -43,9 +106,6 @@ export default function Notes() {
       >
         <ProfileImage />
       </ScrollView>
-
-      
-
     </View>
   );
 }
@@ -100,7 +160,7 @@ const styles = StyleSheet.create({
   },
   TitleAndImage: {
     flexDirection: "row",
-    justifyContent: "space-between"
+    justifyContent: "space-between",
   },
   bunnyItem: {
     alignItems: "center",

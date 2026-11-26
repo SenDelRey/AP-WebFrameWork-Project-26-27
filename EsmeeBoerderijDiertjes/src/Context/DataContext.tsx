@@ -29,7 +29,6 @@ const DataProvider = ({ children }: { children: ReactNode }) => {
   const [trigger, setTrigger] = useState<number>(0);
 
   useEffect(() => {
-    // Niemand ingelogd: niets tonen
     if (!userId) {
       setItems([]);
       return;

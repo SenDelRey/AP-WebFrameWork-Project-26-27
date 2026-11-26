@@ -1,86 +1,80 @@
 import { Link } from "expo-router";
-import { Text, View, StyleSheet, Image, Pressable } from "react-native";
-import { type Bunny } from "@/Data/types";
-import { useContext, useState } from "react";
+import { Text, View, StyleSheet, Image, Pressable, ScrollView } from "react-native";
+import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "@/Context/AuthContext";
-
-const ProfileImage = () => {
-  return (
-    <Image
-      source={require("@/assets/images/placeholder.jpg")}
-      style={styles.ProfileImage}
-      resizeMode="cover"
-    />
-  );
-};
-
-const ProfileBanner = () => {
-  return (
-    <Image
-      source={require("@/assets/images/placeholder.jpg")}
-      style={styles.ProfileBanner}
-      resizeMode="cover"
-    />
-  );
-};
-
-const CardImage = () => {
-  return (
-    <Image
-      source={require("@/assets/images/placeholder.jpg")}
-      style={styles.CardImage}
-      resizeMode="cover"
-    />
-  );
-};
-
-const ReminderImage = () => {
-  return (
-    <Image
-      source={require("@/assets/images/placeholder.jpg")}
-      style={styles.ReminderImage}
-      resizeMode="cover"
-    />
-  );
-};
+import { DataContext } from "@/Context/DataContext";
+import { useFetchProfile } from "@/Hooks/fetchProfile";
 
 export default function Index() {
-  const [bunny, setBunny] = useState<Bunny[]>([{ id: "1", name: "LeChonk" }]);
-
-  // CHANGE THIS INTO A CONTEXT LATER ON SO ./PROFILE CAN SEE AND ADJUST IT
   const { session } = useContext(AuthContext);
-  const name = session?.user.email ?? "";
+  const { profile, loading } = useFetchProfile();
+
+  const [profileName, setProfileName] = useState<string>("");
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (loading) return;
+    setProfileName(profile?.full_name ?? "");
+    setAvatarUrl(profile?.avatar_url ?? null);
+  }, [profile, loading]);
+
+  const displayName = profileName || session?.user.email?.split("@")[0] || "gebruiker";
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={styles.container}
+      showsVerticalScrollIndicator={false}
+    >
+
       <View style={styles.header}>
         <View style={styles.headerTextGroup}>
-          <Text style={styles.welcomeTitle}>Welkom, {name.split("@")[0]}!</Text>
+          <Text style={styles.welcomeTitle}>Welkom, {displayName}!</Text>
           <Text style={styles.welcomeSubtitle}>Wat wil je doen?</Text>
         </View>
-        <ProfileImage />
+        <Image
+          source={
+            avatarUrl
+              ? { uri: avatarUrl }
+              : require("@/assets/images/placeholder.jpg")
+          }
+          style={styles.ProfileImage}
+          resizeMode="cover"
+        />
       </View>
 
       <View style={styles.bannerWrapper}>
-        <ProfileBanner />
+        <Image
+          source={require("@/assets/images/placeholder.jpg")}
+          style={styles.ProfileBanner}
+          resizeMode="cover"
+        />
       </View>
 
-      <Link href="/bunnies" style={styles.cardLink}>
-        <View style={styles.CardStyle}>
-          <CardImage />
+      <Link href="/bunnies" asChild>
+        <Pressable style={styles.CardStyle}>
+          <Image
+            source={require("@/assets/images/placeholder.jpg")}
+            style={styles.CardImage}
+            resizeMode="cover"
+          />
           <View style={styles.cardTextContainer}>
             <Text style={styles.cardTitle}>Mijn Konijnen</Text>
-            <Text style={styles.cardSubtitle}>Bekijk he dieren of er toe</Text>
+            <Text style={styles.cardSubtitle}>Bekijk je dieren of voeg er toe</Text>
           </View>
           <View style={styles.chevronBadge}>
             <Text style={styles.chevronText}>{"›"}</Text>
           </View>
-        </View>
+        </Pressable>
       </Link>
 
       <Link href="/notes" style={styles.cardLink}>
         <View style={styles.CardStyle}>
-          <CardImage />
+          <Image
+            source={require("@/assets/images/placeholder.jpg")}
+            style={styles.CardImage}
+            resizeMode="cover"
+          />
           <View style={styles.cardTextContainer}>
             <Text style={styles.cardTitle}>Notities</Text>
             <Text style={styles.cardSubtitle}>Medicatie, voeding en meer</Text>
@@ -93,7 +87,15 @@ export default function Index() {
 
       <Link href="/profile" style={styles.cardLink}>
         <View style={styles.CardStyle}>
-          <CardImage />
+          <Image
+            source={
+              avatarUrl
+                ? { uri: avatarUrl }
+                : require("@/assets/images/placeholder.jpg")
+            }
+            style={styles.CardImage}
+            resizeMode="cover"
+          />
           <View style={styles.cardTextContainer}>
             <Text style={styles.cardTitle}>Mijn Profiel</Text>
             <Text style={styles.cardSubtitle}>Gegevens bekijken of aanpassen</Text>
@@ -103,35 +105,19 @@ export default function Index() {
           </View>
         </View>
       </Link>
-
-      {bunny[0] && (
-        <Link
-          href={{ pathname: "/bunnies/[id]", params: { id: bunny[0].id } }}
-          style={styles.cardLink}
-        >
-          <View style={styles.CardRemindStyle}>
-            <ReminderImage />
-            <View style={styles.cardTextContainer}>
-              <Text style={styles.reminderTitle}>Herinnering</Text>
-              <Text style={styles.reminderSubtitle}>{bunny[0].name}</Text>
-            </View>
-            <View style={styles.reminderChevronBadge}>
-              <Text style={styles.reminderChevronText}>{"›"}</Text>
-            </View>
-          </View>
-        </Link>
-      )}
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
-    justifyContent: "flex-start",
     backgroundColor: "#F6F8F6",
+  },
+  container: {
     paddingHorizontal: 22,
     paddingTop: 32,
+    paddingBottom: 36,
     gap: 14,
   },
   header: {

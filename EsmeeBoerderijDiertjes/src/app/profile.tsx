@@ -1,16 +1,68 @@
-import { Text, View, StyleSheet, Image, Pressable, TextInput, Switch, ScrollView } from "react-native";
-
-const ProfileImage = () => {
-  return (
-    <Image
-      source={require("@/assets/images/placeholder.jpg")}
-      style={styles.ProfileImage}
-      resizeMode="cover"
-    />
-  );
-};
+import { useContext, useEffect, useState } from "react";
+import { Text, View, StyleSheet, Image, Pressable, TextInput, Switch, ScrollView, Alert, ActivityIndicator } from "react-native";
+import { AuthContext } from "@/Context/AuthContext";
+import { useFetchProfile } from "@/Hooks/fetchProfile";
+import { supabase } from "@/lib/supabase";
 
 export default function Profile() {
+  const { session, signOut } = useContext(AuthContext);
+  const userId = session?.user.id;
+  const userEmail = session?.user.email ?? "";
+
+  const { profile, loading, reload } = useFetchProfile();
+
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [companyName, setCompanyName] = useState("");
+  const [vaccineReminders, setVaccineReminders] = useState(false);
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (!profile) return;
+    setFullName(profile.full_name ?? "");
+    setPhone(profile.phone ?? "");
+    setCompanyName(profile.company_name ?? "");
+    setVaccineReminders(profile.vaccine_reminders ?? false);
+    setAvatarUrl(profile.avatar_url ?? null);
+  }, [profile]);
+
+  const handleSave = async () => {
+    if (!userId) return;
+
+    setSaving(true);
+    try {
+      const updates = {
+        id: userId,
+        full_name: fullName.trim(),
+        phone: phone.trim(),
+        company_name: companyName.trim(),
+        vaccine_reminders: vaccineReminders,
+        avatar_url: avatarUrl,
+        updated_at: new Date().toISOString(),
+      };
+
+      const { error } = await supabase.from("profiles").upsert(updates);
+
+      if (error) throw error;
+      reload();
+      Alert.alert("Opgeslagen", "Je profielgegevens zijn bijgewerkt!");
+    } catch (e: any) {
+      Alert.alert("Fout", e.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <View style={[styles.screen, styles.center]}>
+        <ActivityIndicator size="large" color="#3F7A56" />
+      </View>
+    );
+  }
+
   return (
     <ScrollView
       style={styles.screen}
@@ -21,7 +73,15 @@ export default function Profile() {
 
       <View style={styles.avatarSection}>
         <View style={styles.avatarWrapper}>
-          <ProfileImage />
+          <Image
+            source={
+              avatarUrl
+                ? { uri: avatarUrl }
+                : require("@/assets/images/placeholder.jpg")
+            }
+            style={styles.ProfileImage}
+            resizeMode="cover"
+          />
         </View>
         <Pressable
           style={({ pressed }) => [
@@ -40,19 +100,17 @@ export default function Profile() {
             style={styles.input}
             placeholder="voor- achternaam"
             placeholderTextColor="#94A39B"
-            keyboardType="default"
-            autoCapitalize="words"
+            value={fullName}
+            onChangeText={setFullName}
           />
         </View>
 
         <View style={styles.inputGroup}>
           <Text style={styles.label}>E-mailadres</Text>
           <TextInput
-            style={styles.input}
-            placeholder="naam@voorbeeld.be"
-            placeholderTextColor="#94A39B"
-            keyboardType="email-address"
-            autoCapitalize="none"
+            style={[styles.input, styles.disabledInput]}
+            value={userEmail}
+            editable={false}
           />
         </View>
 
@@ -62,8 +120,9 @@ export default function Profile() {
             style={styles.input}
             placeholder="+32 4xx xx xx xx"
             placeholderTextColor="#94A39B"
-            keyboardType="numeric"
-            autoCapitalize="none"
+            keyboardType="phone-pad"
+            value={phone}
+            onChangeText={setPhone}
           />
         </View>
 
@@ -73,8 +132,8 @@ export default function Profile() {
             style={styles.input}
             placeholder="Esmée's Boerderij Diertjes"
             placeholderTextColor="#94A39B"
-            keyboardType="email-address"
-            autoCapitalize="words"
+            value={companyName}
+            onChangeText={setCompanyName}
           />
         </View>
       </View>
@@ -84,6 +143,8 @@ export default function Profile() {
         <Switch
           trackColor={{ false: "#D5DFD9", true: "#4F8A65" }}
           thumbColor="#FFFFFF"
+          value={vaccineReminders}
+          onValueChange={setVaccineReminders}
         />
       </View>
 
@@ -93,8 +154,14 @@ export default function Profile() {
             styles.saveBttn,
             pressed && styles.pressed,
           ]}
+          onPress={handleSave}
+          disabled={saving}
         >
-          <Text style={styles.saveBttnText}>Opslaan</Text>
+          {saving ? (
+            <ActivityIndicator color="#FFFFFF" />
+          ) : (
+            <Text style={styles.saveBttnText}>Opslaan</Text>
+          )}
         </Pressable>
 
         <Pressable
@@ -102,6 +169,7 @@ export default function Profile() {
             styles.logoutBttn,
             pressed && styles.pressed,
           ]}
+          onPress={signOut}
         >
           <Text style={styles.logoutBttnText}>Uitloggen</Text>
         </Pressable>
@@ -114,6 +182,10 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: "#F6F8F6",
+  },
+  center: {
+    justifyContent: "center",
+    alignItems: "center",
   },
   container: {
     flexGrow: 1,
@@ -199,6 +271,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     fontSize: 15,
     color: "#1B2A21",
+  },
+  disabledInput: {
+    backgroundColor: "#EEF2EF",
+    color: "#6B7C72",
   },
   switchCard: {
     width: "100%",
