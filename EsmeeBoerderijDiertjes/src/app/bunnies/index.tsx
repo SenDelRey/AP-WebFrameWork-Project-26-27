@@ -11,7 +11,7 @@ export default function IndexBunnyPage() {
     <View style={styles.container}>
         <View style={styles.header}>
             <Text style={styles.title}>Mijn Konijnen</Text>
-            <Link href={"/bunnies/add"}><Pressable style={styles.addButton}><Text style={styles.addButtonText}>Add</Text></Pressable></Link>
+            <Link href={"/bunnies/add"} asChild><Pressable style={styles.addButton}><Text style={styles.addButtonText}>Toevoegen</Text></Pressable></Link>
         </View>
         <View style={styles.searchContainer}>
             <Image source={require("@/assets/images/lookingGlass.jpg")}

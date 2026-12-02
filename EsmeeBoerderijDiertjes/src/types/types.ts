@@ -2,7 +2,10 @@ export type Gender = "Male" | "Female";
 export type Race = "Nederlandse Hangoordwerg" | "Kleurdwerg"
 | "Vlaamse Reus" | "Duitse Reus" | "Leeuwenkop" | "Rex" | "Franse Hangoor" | "Kruising";
 
-export interface Bunny {
+export type RabbitColor = "Wit" | "Zwart" | "Bruin" | "Grijs" | "Blauw" | "Chinchilla" | "Wildkleur" | "Havanna"
+  | "Oranje" | "Crème" | "Bont" | "Rus" | "Zilvervos" | "Sallander" | "Siamees" | "Madagascar" | "Otter";
+  
+  export interface Bunny {
   id: string;
   name: string;
   gender: Gender;
