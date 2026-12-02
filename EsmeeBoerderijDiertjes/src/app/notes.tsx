@@ -3,7 +3,7 @@ import { Text, View, StyleSheet, ScrollView, Image, Pressable } from "react-nati
 import { DataContext } from "@/Context/DataContext";
 import { AuthContext } from "@/Context/AuthContext";
 import { supabase } from "@/lib/supabase";
-import type { Note, NoteCategory } from "@/Data/types";
+import type { Note, NoteCategory } from "@/types/types";
 
 const ProfileImage = () => {
   const { items } = useContext(DataContext);

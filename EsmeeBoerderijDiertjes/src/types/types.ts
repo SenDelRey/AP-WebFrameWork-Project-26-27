@@ -1,6 +1,6 @@
 export type Gender = "Male" | "Female";
 export type Race = "Nederlandse Hangoordwerg" | "Kleurdwerg"
-| "Vlaamse Reus" | "Leeuwenkop" | "Rex" | "Franse Hangoor" | "Kruising";
+| "Vlaamse Reus" | "Duitse Reus" | "Leeuwenkop" | "Rex" | "Franse Hangoor" | "Kruising";
 
 export interface Bunny {
   id: string;
@@ -9,6 +9,16 @@ export interface Bunny {
   age: number;
   race: Race;
   image_url?: string | null;
+  color: string;
+  adoption_day: string;
+}
+
+export interface Medical {
+  id: string;
+  bunny_id: string;
+  user_id?: string;
+  birth_date: string;
+  castrated: boolean;
 }
 
 export interface UserProfile {

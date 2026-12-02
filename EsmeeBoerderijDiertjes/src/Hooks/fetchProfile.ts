@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "@/Context/AuthContext";
 import { supabase } from "@/lib/supabase";
-import type { UserProfile } from "@/Data/types";
+import type { UserProfile } from "@/types/types";
 
 export function useFetchProfile() {
   const { session } = useContext(AuthContext);

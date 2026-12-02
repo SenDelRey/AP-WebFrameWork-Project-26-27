@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { supabase } from "../lib/supabase";
 import { AuthContext } from "./AuthContext";
 
-import type { Bunny as Item } from "../Data/types";
+import type { Bunny as Item } from "../types/types";
 const ITEM_TABLE = "bunnies";
 
 interface IDataContext {

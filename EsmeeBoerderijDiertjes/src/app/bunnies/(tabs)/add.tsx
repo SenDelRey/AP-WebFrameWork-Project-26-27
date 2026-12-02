@@ -4,7 +4,7 @@ import { CameraView } from "expo-camera";
 import { useRouter } from "expo-router";
 import { useAddBunny } from "@/Hooks/addBunny";
 import { usePickPhoto } from "@/Hooks/pickPhoto";
-import type { Gender, Race } from "@/Data/types";
+import type { Gender, Race } from "@/types/types";
 
 export default function AddBunny() {
   const router = useRouter();

@@ -2,7 +2,7 @@ import { useContext, useState } from "react";
 import { decode } from "base64-arraybuffer";
 import { DataContext } from "@/Context/DataContext";
 import { supabase } from "@/lib/supabase";
-import type { Gender, Race } from "@/Data/types";
+import type { Gender, Race } from "@/types/types";
 
 interface AddBunnyInput {
   name: string;
