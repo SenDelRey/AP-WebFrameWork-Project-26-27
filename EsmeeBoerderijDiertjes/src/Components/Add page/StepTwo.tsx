@@ -1,19 +1,34 @@
 import { Dispatch, SetStateAction, useState } from "react";
-import { View, Text, TextInput, StyleSheet, Pressable } from "react-native";
+import { View, Text, TextInput, StyleSheet, Pressable, Alert } from "react-native";
 import type { RabbitColor, Race } from "@/types/types";
+import { Picker } from "@react-native-picker/picker";
 
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
+import { colors, races } from "../../../Data/Add/StepTwo";
 
 interface StepTwoProps {
   setStep: Dispatch<SetStateAction<number>>;
+  race: Race | null;
+  setRace: Dispatch<SetStateAction<Race | null>>;
+  color: RabbitColor | null;
+  setColor: Dispatch<SetStateAction<RabbitColor | null>>;
+  birth: Date | null;
+  setBirth: Dispatch<SetStateAction<Date | null>>;
+  registrationNumber: number | null;
+  setRegistrationNumber: Dispatch<SetStateAction<number | null>>;
 }
 
-const StepTwo = ({setStep} : StepTwoProps) => {
-  const [race, setRace] = useState<Race | null>(null);
-  const [color, setColor] = useState<RabbitColor | null>(null);
-  const [birth, setBirth] = useState<Date | null>(null);
-  const [show, setShow] = useState(false);
-  const [registrationNumber, setRegistrationNumber] = useState<number>(1)
+const StepTwo = ({setStep, birth, color, race, registrationNumber, setBirth, setColor, setRace, setRegistrationNumber} : StepTwoProps) => {
+
+  const [show, setShow] = useState(false);  
+
+  const nextStepHandle = () => {
+    if (!race || !birth || registrationNumber === null) {
+      Alert.alert("Ontbrekende gegevens", "Gelieve het ras, geboortedatum en volgnummer in te geven.");
+      return;
+    }
+    setStep(2);
+  };
 
   const handleChange = (event: DateTimePickerEvent, selectedDate?: Date) => {
     setShow(false);
@@ -40,14 +55,30 @@ const StepTwo = ({setStep} : StepTwoProps) => {
 
       <View style={styles.formCard}>
         <Text style={styles.sectionTitle}>Uiterlijk & Ras</Text>
-        <Pressable style={styles.selectButton}>
-          <Text style={[styles.selectText, !race && styles.selectPlaceholderText]}>{race ?? "Kies een ras..."}</Text>
-        </Pressable>
+        <View style={styles.selectButton}>
+          <Picker
+            selectedValue={race}
+            onValueChange={(value) => setRace(value)}
+          >
+            <Picker.Item label="Kies een ras..." value={null} />
+            {races.map((r) => (
+              <Picker.Item key={r} label={r} value={r} />
+            ))}
+          </Picker>
+        </View>
 
         <Text style={styles.optionalLabel}>Optioneel</Text>
-        <Pressable style={styles.selectButton}>
-          <Text style={[styles.selectText, !color && styles.selectPlaceholderText]}>{color ?? "Kleur/Patroon..."}</Text>
-        </Pressable>
+        <View style={styles.selectButton}>
+          <Picker
+            selectedValue={color}
+            onValueChange={(value) => setColor(value)}
+          >
+            <Picker.Item label="Kleur/Patroon..." value={null} />
+            {colors.map((c) => (
+              <Picker.Item key={c} label={c} value={c} />
+            ))}
+          </Picker>
+        </View>
       </View>
 
       <View style={styles.formCard}>
@@ -88,7 +119,7 @@ const StepTwo = ({setStep} : StepTwoProps) => {
         <Pressable style={styles.backButton} onPress={() => setStep(1)}>
           <Text style={styles.backButtonText}>Vorige</Text>
         </Pressable>
-        <Pressable style={styles.saveButton}>
+        <Pressable style={styles.saveButton} onPress={nextStepHandle}>
           <Text style={styles.nextButtonText}>Opslaan!</Text>
         </Pressable>
       </View>

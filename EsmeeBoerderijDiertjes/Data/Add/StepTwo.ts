@@ -1,0 +1,30 @@
+export const races = [
+  "Nederlandse Hangoordwerg",
+  "Kleurdwerg",
+  "Vlaamse Reus",
+  "Duitse Reus",
+  "Leeuwenkop",
+  "Rex",
+  "Franse Hangoor",
+  "Kruising",
+] as const;
+
+export const colors = [
+  "Wit",
+  "Zwart",
+  "Bruin",
+  "Grijs",
+  "Blauw",
+  "Chinchilla",
+  "Wildkleur",
+  "Havanna",
+  "Oranje",
+  "Crème",
+  "Bont",
+  "Rus",
+  "Zilvervos",
+  "Sallander",
+  "Siamees",
+  "Madagascar",
+  "Otter",
+] as const;

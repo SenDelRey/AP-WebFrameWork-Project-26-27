@@ -1,18 +1,33 @@
 import { usePickPhoto } from "@/Hooks/pickPhoto";
 import { Gender } from "@/types/types";
+import { CameraView } from "expo-camera";
 import { Dispatch, SetStateAction, useState } from "react";
-import { View, Text, Image, TextInput, StyleSheet, Pressable } from "react-native";
+import { View, Text, Image, TextInput, StyleSheet, Pressable, Alert, Modal } from "react-native";
+import PhotoCard from "./StepOnePhoto";
 
 interface StepOneProps {
   setStep: Dispatch<SetStateAction<number>>;
+  onImageChange: (data: {
+    uri: string | null;
+    base64: string | null;
+    ext: string;
+  }) => void;
+
+  name: string;
+  setName: Dispatch<SetStateAction<string>>;
+  gender: Gender;
+  setGender: Dispatch<SetStateAction<Gender>>
 }
 
-const StepOne = ({setStep} : StepOneProps) => {
-  const [name, setName] = useState("");
-  const [gender, setGender] = useState<Gender>("Female");
+const StepOne = ({setStep, onImageChange, gender, name, setGender, setName} : StepOneProps) => {
 
-  const { imageUri, imageBase64, imageExt, showCamera, cameraRef,
-    pickFromGallery, openCamera, closeCamera, takePhoto } = usePickPhoto();
+  const nextStepHandle = () => {
+    if (!name.trim() || !gender) {
+      Alert.alert("Ontbrekende gegevens", "Gelieve een naam en geslacht aan te duiden.");
+      return;
+    }
+    setStep(2);
+  };
 
   return (
     <View style={styles.stepContainer}>
@@ -22,11 +37,7 @@ const StepOne = ({setStep} : StepOneProps) => {
         <View style={styles.progressBarInactive}/>
       </View>
 
-      <View style={styles.photoCard}>
-        <Image style={styles.photoPlaceholder} source={require("@/assets/images/placeholder.jpg")}/>
-        <Text style={styles.photoTitle}>Foto Toevoegen</Text>
-        <Text style={styles.photoSubtitle}>Kies een mooie foto van je konijn</Text>
-      </View>
+      <PhotoCard onImageChange={onImageChange} />
 
       <View style={styles.formCard}>
         <Text style={styles.fieldLabel}>
@@ -36,16 +47,23 @@ const StepOne = ({setStep} : StepOneProps) => {
           
         <Text style={styles.fieldLabel}>Geslacht</Text>
         <View style={styles.genderRow}>
-          <Pressable style={styles.genderButton}>
-            <Image source={require("@/assets/images/voedster.png")} style={styles.genderPhoto}/>
+          <Pressable
+            style={[styles.genderButton, gender === "Female" && styles.genderButtonSelected]}
+            onPress={() => setGender("Female")}
+          >
+            <Image source={require("@/assets/images/voedster.png")} style={styles.genderPhoto} />
           </Pressable>
-          <Pressable style={styles.genderButton}>
-            <Image source={require("@/assets/images/ram.png")} style={styles.genderPhoto}/>
+
+          <Pressable
+            style={[styles.genderButton, gender === "Male" && styles.genderButtonSelected]}
+            onPress={() => setGender("Male")}
+          >
+            <Image source={require("@/assets/images/ram.png")} style={styles.genderPhoto} />
           </Pressable>
         </View>
       </View>
 
-      <Pressable style={styles.nextButton} onPress={() => setStep(2)}>
+      <Pressable style={styles.nextButton} onPress={nextStepHandle}>
         <Text style={styles.nextButtonText}>Volgende Stap</Text>
         <Text style={styles.nextButtonArrow}>{"->"}</Text>
       </Pressable>
@@ -171,6 +189,10 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     paddingHorizontal: 10,
   },
+    genderButtonSelected: {
+    backgroundColor: "#D9EAD3",
+    borderColor: "#4A6B4E",
+  },
   genderPhoto: {
     width: 96,
     height: 96,
@@ -279,5 +301,50 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.18,
     shadowRadius: 8,
     elevation: 3,
+  },
+  cameraContainer: {
+    flex: 1,
+    backgroundColor: "black",
+  },
+  camera: {
+    flex: 1,
+  },
+  cameraControls: {
+    position: "absolute",
+    bottom: 40,
+    left: 0,
+    right: 0,
+    flexDirection: "row",
+    justifyContent: "space-around",
+    alignItems: "center",
+  },
+  cancelButton: {
+    width: 70,
+    alignItems: "center",
+  },
+  controlText: {
+    color: "white",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  shutterButton: {
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    backgroundColor: "rgba(255,255,255,0.3)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  shutterInner: {
+    width: 58,
+    height: 58,
+    borderRadius: 29,
+    backgroundColor: "white",
+  },
+  selectedPhoto: {
+    width: 140,
+    height: 140,
+    borderRadius: 70,
+    marginBottom: 8,
   },
 });
