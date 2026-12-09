@@ -1,12 +1,23 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { supabase } from "../lib/supabase";
 import { AuthContext } from "./AuthContext";
-
 import type { Bunny as Item } from "../types/types";
+
 const ITEM_TABLE = "bunnies";
+
+export interface UserProfile {
+  id: string;
+  full_name: string | null;
+  phone: string | null;
+  company_name: string | null;
+  vaccine_reminders: boolean | null;
+  avatar_url: string | null;
+  updated_at?: string | null;
+}
 
 interface IDataContext {
   items: Item[];
+  profile: UserProfile | null;
   loading: boolean;
   error: string | null;
   reload: () => void;
@@ -14,6 +25,7 @@ interface IDataContext {
 
 export const DataContext = createContext<IDataContext>({
   items: [],
+  profile: null,
   loading: false,
   error: null,
   reload: () => {},
@@ -24,6 +36,7 @@ const DataProvider = ({ children }: { children: ReactNode }) => {
   const userId = session?.user.id;
 
   const [items, setItems] = useState<Item[]>([]);
+  const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [trigger, setTrigger] = useState<number>(0);
@@ -31,6 +44,7 @@ const DataProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     if (!userId) {
       setItems([]);
+      setProfile(null);
       return;
     }
 
@@ -39,7 +53,11 @@ const DataProvider = ({ children }: { children: ReactNode }) => {
       setLoading(true);
       setError(null);
 
-      const itemsResult = await supabase.from(ITEM_TABLE).select("*").order("name");
+      const [itemsResult, profileResult] = await Promise.all([
+        supabase.from(ITEM_TABLE).select("*").order("name"),
+        supabase.from("profiles").select("*").eq("id", userId).maybeSingle(),
+      ]);
+
       if (cancel) return;
 
       if (itemsResult.error) {
@@ -47,6 +65,13 @@ const DataProvider = ({ children }: { children: ReactNode }) => {
       } else {
         setItems(itemsResult.data);
       }
+
+      if (profileResult.error) {
+        setError(profileResult.error.message);
+      } else {
+        setProfile(profileResult.data);
+      }
+
       setLoading(false);
     };
     loadData();
@@ -57,16 +82,17 @@ const DataProvider = ({ children }: { children: ReactNode }) => {
   }, [userId, trigger]);
 
   const reload = () => {
-    setTrigger((trigger) => trigger + 1);
+    setTrigger((t) => t + 1);
   };
 
   return (
     <DataContext.Provider
       value={{
-        items: items,
-        loading: loading,
-        error: error,
-        reload: reload,
+        items,
+        profile,
+        loading,
+        error,
+        reload,
       }}
     >
       {children}

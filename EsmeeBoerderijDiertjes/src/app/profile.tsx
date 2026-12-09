@@ -1,22 +1,25 @@
 import { useContext, useEffect, useState } from "react";
 import { Text, View, StyleSheet, Image, Pressable, TextInput, Switch, ScrollView, Alert, ActivityIndicator } from "react-native";
 import { AuthContext } from "@/Context/AuthContext";
-import { useFetchProfile } from "@/Hooks/fetchProfile";
 import { supabase } from "@/lib/supabase";
+import { DataContext } from "@/Context/DataContext";
+import ProfilePictureCard from "@/Components/Profile/ProfilePictureCard";
 
 export default function Profile() {
   const { session, signOut } = useContext(AuthContext);
   const userId = session?.user.id;
   const userEmail = session?.user.email ?? "";
 
-  const { profile, loading, reload } = useFetchProfile();
+  const { profile, error, loading, reload } = useContext(DataContext);
+
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [avatarBase64, setAvatarBase64] = useState<string | null>(null);
+  const [avatarExt, setAvatarExt] = useState<string>("jpeg");
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [companyName, setCompanyName] = useState("");
   const [vaccineReminders, setVaccineReminders] = useState(false);
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
-
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -71,27 +74,14 @@ export default function Profile() {
     >
       <Text style={styles.pageTitle}>Mijn Profiel</Text>
 
-      <View style={styles.avatarSection}>
-        <View style={styles.avatarWrapper}>
-          <Image
-            source={
-              avatarUrl
-                ? { uri: avatarUrl }
-                : require("@/assets/images/placeholder.jpg")
-            }
-            style={styles.ProfileImage}
-            resizeMode="cover"
-          />
-        </View>
-        <Pressable
-          style={({ pressed }) => [
-            styles.changePhotoBttn,
-            pressed && styles.pressed,
-          ]}
-        >
-          <Text style={styles.changePhotoText}>Foto Wijzigen</Text>
-        </Pressable>
-      </View>
+      <ProfilePictureCard
+        initialImageUrl={avatarUrl}
+        onImageChange={({ uri, base64, ext }) => {
+          if (uri) setAvatarUrl(uri);
+          setAvatarBase64(base64);
+          if (ext) setAvatarExt(ext);
+        }}
+      />
 
       <View style={styles.formCard}>
         <View style={styles.inputGroup}>

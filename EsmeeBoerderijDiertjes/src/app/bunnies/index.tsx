@@ -7,6 +7,14 @@ export default function IndexBunnyPage() {
     const [filter, setFilter] = useState<string>("");
     const { items, error, loading, reload } = useContext(DataContext);
 
+    const filteredItems = items.filter((item) => {
+      const handle = filter.trim().toLowerCase();
+      if (!handle) return true;
+      return (
+        item.name.toLowerCase().includes(handle)
+      );
+    });
+
   return (
     <View style={styles.container}>
         <View style={styles.header}>
@@ -26,7 +34,7 @@ export default function IndexBunnyPage() {
         <FlatList
             style={styles.list}
             contentContainerStyle={styles.listContent}
-            data={items}
+            data={filteredItems}
             keyExtractor={(item) => item.id.toString()}
             refreshing={loading}
             onRefresh={reload}

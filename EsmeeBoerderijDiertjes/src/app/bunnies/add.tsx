@@ -19,19 +19,17 @@ export default function AddBunny() {
   const [race, setRace] = useState<Race | null>(null);
   const [color, setColor] = useState<RabbitColor | null>(null);
   const [birth, setBirth] = useState<Date | null>(null);
-  const [registrationNumber, setRegistrationNumber] = useState<number | null>(null)
+  const [registrationNumber, setRegistrationNumber] = useState<string>("");
 
   const { saveBunny, uploading } = useAddBunny();
 
   const handleSave = async () => {
-    if (!name.trim()) {
-      Alert.alert("Naam ontbreekt", "Vul een naam in voor het konijn.");
-      return;
-    }
+
+    if (!gender || !race) return;
 
     const errorMessage = await saveBunny({
       name,
-      age,
+      age: birth,
       gender,
       race,
       imageBase64,
@@ -51,7 +49,7 @@ export default function AddBunny() {
       {
         step === 1 ? <StepOne setStep={setStep} onImageChange={({ base64, ext }) => {setImage64(base64); setImageExt(base64 ? ext : undefined);}}
           gender={gender} name={name} setGender={setGender} setName={setName}
-        /> : <StepTwo setStep={setStep} birth={birth} color={color} race={race} registrationNumber={registrationNumber} setBirth={setBirth} setColor={setColor} setRace={setRace} setRegistrationNumber={setRegistrationNumber}/>
+        /> : <StepTwo setStep={setStep} birth={birth} color={color} race={race} registrationNumber={registrationNumber} setBirth={setBirth} setColor={setColor} setRace={setRace} setRegistrationNumber={setRegistrationNumber} onSave={handleSave} uploading={uploading}/>
       }
     </View>
   )

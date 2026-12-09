@@ -6,7 +6,7 @@ import type { Gender, Race } from "@/types/types";
 
 interface AddBunnyInput {
   name: string;
-  age: string | number;
+  age: Date | null;
   gender: Gender;
   race: Race;
   imageBase64?: string | null;
@@ -58,12 +58,21 @@ export function useAddBunny() {
         imageUrl = await uploadImageToSupabase(imageBase64, imageExt);
       }
 
-      const parsedAge = typeof age === "number" ? age : parseInt(age, 10) || 0;
+      const calculateAgeInYears = (birthDate: Date | null): number | null => {
+        if (!birthDate) return null;
+        const today = new Date();
+        let years = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+          years--;
+        }
+        return Math.max(0, years);
+      };
 
       const { error } = await supabase.from("bunnies").insert([
         {
           name: name.trim(),
-          age: parsedAge,
+          age: calculateAgeInYears(age),
           gender,
           race,
           image_url: imageUrl,

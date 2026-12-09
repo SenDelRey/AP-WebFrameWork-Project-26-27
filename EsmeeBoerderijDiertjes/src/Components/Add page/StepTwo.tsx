@@ -14,11 +14,13 @@ interface StepTwoProps {
   setColor: Dispatch<SetStateAction<RabbitColor | null>>;
   birth: Date | null;
   setBirth: Dispatch<SetStateAction<Date | null>>;
-  registrationNumber: number | null;
-  setRegistrationNumber: Dispatch<SetStateAction<number | null>>;
+  registrationNumber: string
+  setRegistrationNumber: Dispatch<SetStateAction<string>>
+  onSave: () => void;
+  uploading: boolean;
 }
 
-const StepTwo = ({setStep, birth, color, race, registrationNumber, setBirth, setColor, setRace, setRegistrationNumber} : StepTwoProps) => {
+const StepTwo = ({setStep, birth, color, race, registrationNumber, setBirth, setColor, setRace, setRegistrationNumber, onSave, uploading} : StepTwoProps) => {
 
   const [show, setShow] = useState(false);  
 
@@ -26,8 +28,9 @@ const StepTwo = ({setStep, birth, color, race, registrationNumber, setBirth, set
     if (!race || !birth || registrationNumber === null) {
       Alert.alert("Ontbrekende gegevens", "Gelieve het ras, geboortedatum en volgnummer in te geven.");
       return;
-    }
-    setStep(2);
+    } else {
+      onSave()
+    }    
   };
 
   const handleChange = (event: DateTimePickerEvent, selectedDate?: Date) => {
@@ -107,10 +110,10 @@ const StepTwo = ({setStep, birth, color, race, registrationNumber, setBirth, set
           style={styles.input}
           placeholder="Volgnummer..."
           keyboardType="numeric"
-          value={registrationNumber ? String(registrationNumber) : ""}
+          value={registrationNumber}
           onChangeText={(text) => {
             const cleaned = text.replace(/[^0-9]/g, "");
-            setRegistrationNumber(cleaned ? Number(cleaned) : 0);
+            setRegistrationNumber(cleaned);
           }}
         />
       </View>
@@ -119,8 +122,8 @@ const StepTwo = ({setStep, birth, color, race, registrationNumber, setBirth, set
         <Pressable style={styles.backButton} onPress={() => setStep(1)}>
           <Text style={styles.backButtonText}>Vorige</Text>
         </Pressable>
-        <Pressable style={styles.saveButton} onPress={nextStepHandle}>
-          <Text style={styles.nextButtonText}>Opslaan!</Text>
+        <Pressable style={styles.saveButton} onPress={nextStepHandle} disabled={uploading}>
+          <Text style={styles.nextButtonText}>{uploading ? "Bezig..." : "Opslaan!"}</Text>
         </Pressable>
       </View>
     </View>

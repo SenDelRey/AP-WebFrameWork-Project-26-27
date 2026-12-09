@@ -3,11 +3,10 @@ import { Text, View, StyleSheet, Image, Pressable, ScrollView } from "react-nati
 import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "@/Context/AuthContext";
 import { DataContext } from "@/Context/DataContext";
-import { useFetchProfile } from "@/Hooks/fetchProfile";
 
 export default function Index() {
   const { session } = useContext(AuthContext);
-  const { profile, loading } = useFetchProfile();
+  const { profile, loading } = useContext(DataContext);
 
   const [profileName, setProfileName] = useState<string>("");
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
