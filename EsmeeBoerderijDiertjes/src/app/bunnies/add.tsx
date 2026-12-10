@@ -23,11 +23,10 @@ export default function AddBunny() {
 
   const { saveBunny, uploading } = useAddBunny();
 
-  const handleSave = async () => {
-
+const handleSave = async () => {
     if (!gender || !race) return;
 
-    const errorMessage = await saveBunny({
+    const { id, error } = await saveBunny({
       name,
       age: birth,
       gender,
@@ -36,11 +35,20 @@ export default function AddBunny() {
       imageExt,
     });
 
-    if (errorMessage) {
-      Alert.alert("Fout bij opslaan", errorMessage);
+    if (error || !id) {
+      Alert.alert("Fout bij opslaan", error ?? "Geen ID ontvangen van server.");
     } else {
-      Alert.alert("Succes", `${name} is toegevoegd!`);
-      router.back();
+      Alert.alert("Succes", `${name} is toegevoegd!`, [
+        {
+          text: "OK",
+          onPress: () => {
+            router.replace({
+              pathname: "/bunnies/[id]",
+              params: { id },
+            });
+          },
+        },
+      ]);
     }
   };
 

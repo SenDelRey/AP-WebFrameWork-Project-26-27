@@ -13,6 +13,11 @@ interface AddBunnyInput {
   imageExt?: string;
 }
 
+interface SaveBunnyResult {
+  id: string | null;
+  error: string | null;
+}
+
 export function useAddBunny() {
   const { reload } = useContext(DataContext);
   const [uploading, setUploading] = useState(false);
@@ -50,7 +55,7 @@ export function useAddBunny() {
     race,
     imageBase64,
     imageExt = "jpeg",
-  }: AddBunnyInput): Promise<string | null> => {
+  }: AddBunnyInput): Promise<SaveBunnyResult> => {
     setUploading(true);
     try {
       let imageUrl: string | null = null;
@@ -69,24 +74,28 @@ export function useAddBunny() {
         return Math.max(0, years);
       };
 
-      const { error } = await supabase.from("bunnies").insert([
-        {
-          name: name.trim(),
-          age: calculateAgeInYears(age),
-          gender,
-          race,
-          image_url: imageUrl,
-        },
-      ]);
+      const { data, error } = await supabase
+        .from("bunnies")
+        .insert([
+          {
+            name: name.trim(),
+            age: calculateAgeInYears(age),
+            gender,
+            race,
+            image_url: imageUrl,
+          },
+        ])
+        .select("id")
+        .single();
 
       if (error) {
-        return error.message;
+        return { id: null, error: error.message };
       }
 
-      reload();
-      return null;
+      await reload();
+      return { id: data.id, error: null };
     } catch (err: any) {
-      return err?.message ?? "Onbekende fout bij opslaan.";
+      return { id: null, error: err?.message ?? "Onbekende fout bij opslaan." };
     } finally {
       setUploading(false);
     }

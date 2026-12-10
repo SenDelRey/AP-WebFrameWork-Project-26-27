@@ -22,7 +22,7 @@ interface StepTwoProps {
 
 const StepTwo = ({setStep, birth, color, race, registrationNumber, setBirth, setColor, setRace, setRegistrationNumber, onSave, uploading} : StepTwoProps) => {
 
-  const [show, setShow] = useState(false);  
+  const [show, setShow] = useState(false);
 
   const nextStepHandle = () => {
     if (!race || !birth || registrationNumber === null) {
