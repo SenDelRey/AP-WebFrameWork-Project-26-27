@@ -1,3 +1,4 @@
+import DetailPageHeader from "@/Components/Detail Page/DetailPageHeader";
 import { DataContext } from "@/Context/DataContext";
 import { useGlobalSearchParams } from "expo-router";
 import { useContext } from "react";
@@ -27,27 +28,7 @@ const Home = () => {
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.container}>
-      <View style={styles.header}>
-        <Image
-          source={
-            item.image_url
-              ? { uri: item.image_url }
-              : require("@/assets/images/placeholder.jpg")
-          }
-          style={styles.image}
-          resizeMode="cover"
-        />
-        <View style={styles.headerInfo}>
-          <View style={styles.nameRow}>
-            <Text style={styles.title}>{item.name}</Text>
-            <Text style={styles.genderSymbol}>
-              {item.gender === "Male" ? "♂" : "♀"}
-            </Text>
-          </View>
-          <Text style={styles.subText}>{item.race}</Text>
-          <Text style={styles.subText}>{item.age} jaar</Text>
-        </View>
-      </View>
+      <DetailPageHeader id={id}/>
 
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Algemene Informatie</Text>

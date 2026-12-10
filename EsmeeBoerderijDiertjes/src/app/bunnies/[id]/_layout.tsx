@@ -1,5 +1,3 @@
-import AuthProvider from '@/Context/AuthContext';
-import DataProvider from '@/Context/DataContext';
 import { NativeTabs } from 'expo-router/native-tabs';
 
 const IDLayout = () => {
@@ -11,15 +9,11 @@ const IDLayout = () => {
         </NativeTabs.Trigger>
         <NativeTabs.Trigger name="medical">
             <NativeTabs.Trigger.Label>Medisch</NativeTabs.Trigger.Label>
-            <NativeTabs.Trigger.Icon md="info" />
+            <NativeTabs.Trigger.Icon md="medical_services" />
         </NativeTabs.Trigger>
         <NativeTabs.Trigger name="familytree">
             <NativeTabs.Trigger.Label>Stamboom</NativeTabs.Trigger.Label>
-            <NativeTabs.Trigger.Icon md="info" />
-        </NativeTabs.Trigger>
-        <NativeTabs.Trigger name="bunnyinfo">
-            <NativeTabs.Trigger.Label>Konijn Profiel</NativeTabs.Trigger.Label>
-            <NativeTabs.Trigger.Icon md="info" />
+            <NativeTabs.Trigger.Icon md="park" />
         </NativeTabs.Trigger>
     </NativeTabs>
   );
