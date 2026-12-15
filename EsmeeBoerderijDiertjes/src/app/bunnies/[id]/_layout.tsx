@@ -4,8 +4,8 @@ const IDLayout = () => {
   return (
     <NativeTabs>
         <NativeTabs.Trigger name="index">
-            <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
-            <NativeTabs.Trigger.Icon md="home" />
+            <NativeTabs.Trigger.Label>Paspoort</NativeTabs.Trigger.Label>
+            <NativeTabs.Trigger.Icon md="import_contacts" />
         </NativeTabs.Trigger>
         <NativeTabs.Trigger name="medical">
             <NativeTabs.Trigger.Label>Medisch</NativeTabs.Trigger.Label>

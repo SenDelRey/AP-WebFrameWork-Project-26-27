@@ -24,13 +24,18 @@ export default function AddBunny() {
   const { saveBunny, uploading } = useAddBunny();
 
 const handleSave = async () => {
-    if (!gender || !race) return;
+    if (!gender || !race || !color || !birth) {
+    Alert.alert("Ontbrekende gegevens", "Vul alle verplichte velden in.");
+    return;
+    }
 
     const { id, error } = await saveBunny({
       name,
-      age: birth,
+      birth_date: birth,
       gender,
       race,
+      color: color,
+      registration_number: registrationNumber,
       imageBase64,
       imageExt,
     });

@@ -2,13 +2,15 @@ import { useContext, useState } from "react";
 import { decode } from "base64-arraybuffer";
 import { DataContext } from "@/Context/DataContext";
 import { supabase } from "@/lib/supabase";
-import type { Gender, Race } from "@/types/types";
+import type { Gender, RabbitColor, Race } from "@/types/types";
 
 interface AddBunnyInput {
   name: string;
-  age: Date | null;
+  birth_date: Date;
   gender: Gender;
   race: Race;
+  color: RabbitColor;
+  registration_number: string;
   imageBase64?: string | null;
   imageExt?: string;
 }
@@ -50,9 +52,10 @@ export function useAddBunny() {
 
   const saveBunny = async ({
     name,
-    age,
+    birth_date,
     gender,
     race,
+    color,
     imageBase64,
     imageExt = "jpeg",
   }: AddBunnyInput): Promise<SaveBunnyResult> => {
@@ -63,15 +66,11 @@ export function useAddBunny() {
         imageUrl = await uploadImageToSupabase(imageBase64, imageExt);
       }
 
-      const calculateAgeInYears = (birthDate: Date | null): number | null => {
-        if (!birthDate) return null;
-        const today = new Date();
-        let years = today.getFullYear() - birthDate.getFullYear();
-        const monthDiff = today.getMonth() - birthDate.getMonth();
-        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-          years--;
-        }
-        return Math.max(0, years);
+      const formatDateOnly = (date: Date): string => {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
       };
 
       const { data, error } = await supabase
@@ -79,9 +78,10 @@ export function useAddBunny() {
         .insert([
           {
             name: name.trim(),
-            age: calculateAgeInYears(age),
+            birth_date: formatDateOnly(birth_date),
             gender,
             race,
+            color,
             image_url: imageUrl,
           },
         ])

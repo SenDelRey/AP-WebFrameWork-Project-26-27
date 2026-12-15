@@ -70,7 +70,6 @@ const StepTwo = ({setStep, birth, color, race, registrationNumber, setBirth, set
           </Picker>
         </View>
 
-        <Text style={styles.optionalLabel}>Optioneel</Text>
         <View style={styles.selectButton}>
           <Picker
             selectedValue={color}

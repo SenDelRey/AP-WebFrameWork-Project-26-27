@@ -1,7 +1,7 @@
 import { BunnyMedicine, MedicationStatus, MedicinePurpose } from "./Medicine";
 import { DiseaseProtection, VaccinationType } from "./Vaccination";
 
-export type ModalType = "vet" | "vax" | "med" | "treatment" | false;
+export type ModalType = "vet" | "vax" | "med" | "history" | false;
 
 export type Gender = "Male" | "Female";
 export type Race = "Nederlandse Hangoordwerg" | "Kleurdwerg"
@@ -33,7 +33,7 @@ export interface Bunny {
   id: string;
   name: string;
   gender: Gender;
-  age: number;
+  birth_date: Date;
   race: Race;
   image_url?: string | null;
   color: RabbitColor;
@@ -45,9 +45,11 @@ export interface Medical {
   id: string;
   bunny_id: string;
   user_id?: string;
-  birth_date: string;
-  castrated: boolean;
-  medication: Medication[];
+  castrated?: boolean;
+  weight_kg?: number;
+  condition?: string;
+  dental_status?: string;
+  medication?: Medication[];
   veterinarian_visits?: Veterinarian[];
   vaccinations?: Vaccination[];
 }
@@ -56,6 +58,7 @@ export interface Medication {
   id: string;
   bunny_id: string;
   medical_id: string;
+  vet_id?: string
   user_id?: string;
   medicine: BunnyMedicine;
   custom_medicine?: string;
@@ -75,12 +78,12 @@ export interface Vaccination {
   bunny_id: string;
   medical_id: string;
   user_id?: string;
+  vet_id?: string
   vaccination: VaccinationType;
   custom_vax?: string;
   DiseaseProtection: DiseaseProtection[];
   administered_date: string;
   valid_until: string;
-  clinic_name?: string;
   batch_number?: string;
   notes?: string;
   reminder_enabled: boolean;
@@ -97,9 +100,6 @@ export interface Veterinarian {
   visit_date: string;
   reason: string;
   is_annual_checkup: boolean;
-  weight_kg?: number;
-  condition?: string;
-  dental_status?: string;
   notes?: string;
   status: VisitStatus;
 }

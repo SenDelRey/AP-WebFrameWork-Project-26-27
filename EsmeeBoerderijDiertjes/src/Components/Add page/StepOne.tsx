@@ -1,8 +1,6 @@
-import { usePickPhoto } from "@/Hooks/pickPhoto";
 import { Gender } from "@/types/types";
-import { CameraView } from "expo-camera";
-import { Dispatch, SetStateAction, useState } from "react";
-import { View, Text, Image, TextInput, StyleSheet, Pressable, Alert, Modal } from "react-native";
+import { Dispatch, SetStateAction } from "react";
+import { View, Text, Image, TextInput, StyleSheet, Pressable, Alert } from "react-native";
 import PhotoCard from "./StepOnePhoto";
 
 interface StepOneProps {

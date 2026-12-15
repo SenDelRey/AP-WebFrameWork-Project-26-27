@@ -46,7 +46,7 @@ const Medical = () => {
                 <Image style={styles.image}/>
               </View>
               <View style={styles.cardInfo}>
-                <Text style={styles.TitleText}>Dierenartsbezoek</Text>
+                <Text style={styles.TitleText}>Nieuwe Medische Informatie Toevoegen</Text>
                 <Text>date</Text>
                 <Text>Jaarlijkse controle - boolean</Text>
               </View>
@@ -64,7 +64,7 @@ const Medical = () => {
                 <Image style={styles.image}/>
               </View>
               <View style={styles.cardInfo}>
-                <Text style={styles.TitleText}>Vaccinatie</Text>
+                <Text style={styles.TitleText}>Vaccinatie Geschiedenis</Text>
                 <Text>date</Text>
                 <Text>Lijst van vax</Text>
               </View>
@@ -82,27 +82,9 @@ const Medical = () => {
                 <Image style={styles.image}/>
               </View>
               <View style={styles.cardInfo}>
-                <Text style={styles.TitleText}>Medicatie</Text>
+                <Text style={styles.TitleText}>Medicatie Geschiedenis</Text>
                 <Text>date</Text>
                 <Text>lijst van medicatie</Text>
-              </View>
-              <View style={styles.cardActions}>
-                <Text style={styles.chevronText}>{"›"}</Text>
-              </View>
-            </View>
-          </Pressable>
-        </View>
-
-        <View>
-          <Pressable onPress={() => setActiveModal("treatment")}>
-            <View style={styles.card}>
-              <View>
-                <Image style={styles.image}/>
-              </View>
-              <View style={styles.cardInfo}>
-                <Text style={styles.TitleText}>Behandeling</Text>
-                <Text>date</Text>
-                <Text>Gebitscontrole?</Text>
               </View>
               <View style={styles.cardActions}>
                 <Text style={styles.chevronText}>{"›"}</Text>
