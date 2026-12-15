@@ -1,13 +1,17 @@
 import DetailPageHeader from "@/Components/Detail Page/DetailPageHeader";
+import ModalMeds from "@/Components/Detail Page/MedicalModals/ModalMeds";
+import ModalTreatment from "@/Components/Detail Page/MedicalModals/ModalTreatment";
+import ModalVax from "@/Components/Detail Page/MedicalModals/ModalVax";
+import ModalVet from "@/Components/Detail Page/MedicalModals/ModalVet";
 import { DataContext } from "@/Context/DataContext";
+import { ModalType } from "@/types/types";
 import { useGlobalSearchParams } from "expo-router";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { StyleSheet, View, Text, Image, ScrollView, ActivityIndicator, Pressable } from "react-native";
 
 const Medical = () => {
   const { id } = useGlobalSearchParams<{ id: string }>();
   const { items, loading } = useContext(DataContext);
-
   const item = items.find((bunny) => String(bunny.id) === String(id));
 
   if (!item && loading) {
@@ -26,15 +30,17 @@ const Medical = () => {
     );
   }
 
+  const [activeModal, setActiveModal] = useState<ModalType>(false)
+
   return (
     <View style={styles.container}>
         <View>
           <DetailPageHeader id={id} />        
-          <Text style={styles.TitleText}>Medische Gegevens</Text> {/* h2 title */}
+          <Text style={styles.TitleText}>Medische Gegevens</Text>
         </View>
 
         <View>
-          <Pressable>
+          <Pressable onPress={() => setActiveModal("vet")}>
             <View style={styles.card}>
               <View>
                 <Image style={styles.image}/>
@@ -52,7 +58,7 @@ const Medical = () => {
         </View>
 
         <View>
-          <Pressable>
+          <Pressable onPress={() => setActiveModal("vax")}>
             <View style={styles.card}>
               <View>
                 <Image style={styles.image}/>
@@ -70,7 +76,7 @@ const Medical = () => {
         </View>
 
         <View>
-          <Pressable>
+          <Pressable onPress={() => setActiveModal("med")}>
             <View style={styles.card}>
               <View>
                 <Image style={styles.image}/>
@@ -88,7 +94,7 @@ const Medical = () => {
         </View>
 
         <View>
-          <Pressable>
+          <Pressable onPress={() => setActiveModal("treatment")}>
             <View style={styles.card}>
               <View>
                 <Image style={styles.image}/>
@@ -104,6 +110,11 @@ const Medical = () => {
             </View>
           </Pressable>
         </View>
+
+        <ModalVet activeModal={activeModal} setActiveModal={setActiveModal} item={item}/>
+        <ModalVax activeModal={activeModal} setActiveModal={setActiveModal} item={item}/>
+        <ModalMeds activeModal={activeModal} setActiveModal={setActiveModal} item={item}/>
+        <ModalTreatment activeModal={activeModal} setActiveModal={setActiveModal} item={item}/>
     </View>
   );
 };

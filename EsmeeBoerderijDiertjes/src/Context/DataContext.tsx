@@ -1,19 +1,9 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { supabase } from "../lib/supabase";
 import { AuthContext } from "./AuthContext";
-import type { Bunny as Item } from "../types/types";
+import type { Bunny as Item, UserProfile } from "../types/types";
 
 const ITEM_TABLE = "bunnies";
-
-export interface UserProfile {
-  id: string;
-  full_name: string | null;
-  phone: string | null;
-  company_name: string | null;
-  vaccine_reminders: boolean | null;
-  avatar_url: string | null;
-  updated_at?: string | null;
-}
 
 interface IDataContext {
   items: Item[];
