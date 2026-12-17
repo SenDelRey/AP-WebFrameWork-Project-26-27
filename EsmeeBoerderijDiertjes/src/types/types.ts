@@ -1,7 +1,7 @@
 import { BunnyMedicine, MedicationStatus, MedicinePurpose } from "./Medicine";
 import { DiseaseProtection, VaccinationType } from "./Vaccination";
 
-export type ModalType = "vet" | "vax" | "med" | "history" | false;
+export type ModalType = "vet" | "vax" | "med" | "treatment" | false;
 
 export type Gender = "Male" | "Female";
 export type Race = "Nederlandse Hangoordwerg" | "Kleurdwerg"
@@ -49,9 +49,9 @@ export interface Medical {
   weight_kg?: number;
   condition?: string;
   dental_status?: string;
-  medication?: Medication[];
-  veterinarian_visits?: Veterinarian[];
-  vaccinations?: Vaccination[];
+  medication?: Medication;
+  veterinarian_visits?: Veterinarian;
+  vaccinations?: Vaccination;
 }
 
 export interface Medication {

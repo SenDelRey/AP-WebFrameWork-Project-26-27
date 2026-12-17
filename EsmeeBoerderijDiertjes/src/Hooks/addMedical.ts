@@ -3,7 +3,7 @@ import { useContext, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { DataContext } from "@/Context/DataContext";
 
-type MedicalTable = "veterinarian_visits" | "vaccinations" | "medications" | "treatments";
+type MedicalTable = "veterinarian_visits" | "vaccinations" | "medications" | "treatments" | "medical";
 
 export function useMedicalRecords(table: MedicalTable) {
   const { reload } = useContext(DataContext);

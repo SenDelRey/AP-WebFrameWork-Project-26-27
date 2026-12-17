@@ -40,13 +40,13 @@ const Medical = () => {
         </View>
 
         <View>
-          <Pressable onPress={() => setActiveModal("vet")}>
+          <Pressable onPress={() => setActiveModal("treatment")}>
             <View style={styles.card}>
               <View>
                 <Image style={styles.image}/>
               </View>
               <View style={styles.cardInfo}>
-                <Text style={styles.TitleText}>Nieuwe Medische Informatie Toevoegen</Text>
+                <Text style={styles.TitleText}>Nieuwe Diagnose</Text>
                 <Text>date</Text>
                 <Text>Jaarlijkse controle - boolean</Text>
               </View>
@@ -93,10 +93,11 @@ const Medical = () => {
           </Pressable>
         </View>
 
+
+        <ModalTreatment activeModal={activeModal} setActiveModal={setActiveModal} item={item}/>
         <ModalVet activeModal={activeModal} setActiveModal={setActiveModal} item={item}/>
         <ModalVax activeModal={activeModal} setActiveModal={setActiveModal} item={item}/>
-        <ModalMeds activeModal={activeModal} setActiveModal={setActiveModal} item={item}/>
-        <ModalTreatment activeModal={activeModal} setActiveModal={setActiveModal} item={item}/>
+        <ModalMeds activeModal={activeModal} setActiveModal={setActiveModal} item={item}/>        
     </View>
   );
 };

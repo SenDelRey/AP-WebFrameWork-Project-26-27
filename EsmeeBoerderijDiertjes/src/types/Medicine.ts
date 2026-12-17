@@ -1,3 +1,16 @@
+export const CHECKUP_ITEMS = [
+  "Gewicht",
+  "Nagels",
+  "Vacht en huid",
+  "Oren, ogen, neus",
+  "Gebit",
+  "Darmflora",
+  "Poten en voetzolen",
+  "Algemene indruk",
+] as const;
+
+export type CheckupItem = (typeof CHECKUP_ITEMS)[number];
+
 export const MEDICINE_PURPOSES = [
   "Algemeen",
   "Pijnstiller / Ontstekingsremmer",

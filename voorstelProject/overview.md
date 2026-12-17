@@ -52,3 +52,15 @@ AsyncStorage: kleine lokale zaken, zoals voorkeuren, een niet-afgewerkt formulie
 
 ## Conclusie
 Volgens mijn zus en andere eigenaars van hobbyfokkerijen is er behoefte aan een app zoals deze. Veel van hun administratie gebeurt nog op papier of in verouderde software. Als dit project goed uitpakt, zou ik de app ook graag op de markt willen brengen.
+
+## Post Edit
+
+Ik heb de volgende Expo functies toegevoegd in de add.tsx:
+- DateTimePicker
+- Picker
+
+### useGlobalSearchParams
+Ik heb besloten om gebruik te maken van useGlobalSearchParams in de plaats van useLocalSearchParams voor het 'gemakkelijker' te maken om params (id) bij te houden. Tijdens het openen van andere detail pagina's.
+
+## Modals
+https://youtu.be/gNzuJVRmyDk?si=_fjhRlTM13dfG9IG deze dame heeft mij realitief makkelijk geleert om modals te maken.
