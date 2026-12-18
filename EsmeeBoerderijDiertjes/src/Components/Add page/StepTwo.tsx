@@ -5,6 +5,7 @@ import { Picker } from "@react-native-picker/picker";
 
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { colors, races } from "../../../Data/Add/StepTwo";
+import DateBox from "../DateBox";
 
 interface StepTwoProps {
   setStep: Dispatch<SetStateAction<number>>;
@@ -32,21 +33,6 @@ const StepTwo = ({setStep, birth, color, race, registrationNumber, setBirth, set
       onSave()
     }    
   };
-
-  const handleChange = (event: DateTimePickerEvent, selectedDate?: Date) => {
-    setShow(false);
-    if (event.type === 'set' && selectedDate) {
-      setBirth(selectedDate);
-    }
-  };
-
-  const formattedBirth = birth
-    ? birth.toLocaleDateString('nl-BE', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-      })
-    : "Geboortedatum";
 
   return (
     <View style={styles.stepContainer}>
@@ -83,25 +69,7 @@ const StepTwo = ({setStep, birth, color, race, registrationNumber, setBirth, set
         </View>
       </View>
 
-      <View style={styles.formCard}>
-        <Text style={styles.sectionTitle}>Belangrijke datums</Text>
-        <Pressable
-          style={styles.dateButton}
-          onPress={() => setShow(true)}
-        >
-          <Text style={[styles.selectText, !birth && styles.selectPlaceholderText]}>{formattedBirth}</Text>
-          <Text style={styles.dateIcon}>📅</Text>
-        </Pressable>
-
-        {show && (
-          <DateTimePicker
-            value={birth ?? new Date()}
-            mode="date"
-            maximumDate={new Date()}
-            onChange={handleChange}
-          />
-        )}
-      </View>
+     <DateBox date={birth} setDate={setBirth} titleLabel="Geboortedatum" placeholderLabel="Kies een datum..." show={show} setShow={setShow}/>
 
       <View style={styles.formCard}>
         <Text style={styles.sectionTitle}>Identificatie</Text>

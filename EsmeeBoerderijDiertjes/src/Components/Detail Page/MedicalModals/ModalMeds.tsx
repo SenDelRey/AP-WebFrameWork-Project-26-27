@@ -6,6 +6,7 @@ import { Dispatch, SetStateAction, useState } from "react"
 import { Modal, Pressable, StyleSheet, View, Text, Image, TextInput } from "react-native"
 import { useMedicalRecords } from "@/Hooks/addMedical";
 import { supabase } from "@/lib/supabase";
+import MedPicker from "./MedPicker";
 
 
 export interface ModalVetProps {
@@ -144,16 +145,7 @@ const formatDate = (d: Date | null, fallback: string) =>
             <View style={styles.fieldGroup}>
               <Text style={styles.label}>Medicatie:</Text>
               <View style={styles.pickerWrapper}>
-                <Picker
-                  selectedValue={medicine}
-                  onValueChange={(value) => setMedicine(value)}
-                  style={styles.picker}
-                >
-                  <Picker.Item label="Kies een medicijn..." value={null} />
-                  {(Object.keys(MEDICINE_CATALOG) as BunnyMedicine[]).map((med) => (
-                    <Picker.Item key={med} label={med} value={med} />
-                  ))}
-                </Picker>
+                <MedPicker medicine={medicine} setMedicine={setMedicine}/>
               </View>
             </View>
 

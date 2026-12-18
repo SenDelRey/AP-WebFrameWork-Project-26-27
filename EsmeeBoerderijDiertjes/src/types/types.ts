@@ -104,6 +104,22 @@ export interface Veterinarian {
   status: VisitStatus;
 }
 
+export interface BunnyParent {
+  id: string;
+  bunny_id: string;
+  gender: Gender;
+  birth_date?: Date;
+  race: Race;
+  image_url?: string | null;
+  color: RabbitColor;
+  PreviousOwner?: string;
+  CurrentOwner?: string;
+  Birthplace?: string;
+  Alive?: boolean;
+  Death_date?: Date;
+  Cause_Of_Death?: string;
+}
+
 export interface UserProfile {
   id: string;
   full_name: string | null;

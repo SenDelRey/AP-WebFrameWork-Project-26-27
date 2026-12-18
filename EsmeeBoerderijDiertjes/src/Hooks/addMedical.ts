@@ -11,12 +11,16 @@ export function useMedicalRecords(table: MedicalTable) {
 
   const addRecord = async (payload: Record<string, any>) => {
     setSaving(true);
-    const { error } = await supabase.from(table).insert([payload]);
+    const { data, error } = await supabase
+      .from(table)
+      .insert([payload])
+      .select()
+      .single();
     setSaving(false);
 
-    if (error) return { error: error.message };
+    if (error) return { data: null, error: error.message };
     reload();
-    return { error: null };
+    return { data, error: null };
   };
 
   const deleteRecord = async (id: string) => {
