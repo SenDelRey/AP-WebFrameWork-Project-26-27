@@ -39,6 +39,7 @@ export interface Bunny {
   color: RabbitColor;
   adoption_day: string;
   medical?: Medical;
+  parent_id?: string | null;
 }
 
 export interface Medical {
