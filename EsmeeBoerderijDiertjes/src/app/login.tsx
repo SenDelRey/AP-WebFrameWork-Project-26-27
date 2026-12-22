@@ -6,7 +6,7 @@ import { Text, View, StyleSheet, Image, TextInput, Pressable, ImageBackground } 
 const LoginImage = () => {
   return (
     <Image
-      source={require("@/assets/images/placeholder.jpg")}
+      source={require("@/assets/images/loginPicture.png")}
       style={styles.loginImage}
       resizeMode="cover"
     />
@@ -107,8 +107,8 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   loginImage: {
-    width: 100,
-    height: 100,
+    width: 150,
+    height: 150,
     borderRadius: 50,
   },
   title: {
