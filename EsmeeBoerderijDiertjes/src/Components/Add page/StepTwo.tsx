@@ -3,7 +3,6 @@ import { View, Text, TextInput, StyleSheet, Pressable, Alert } from "react-nativ
 import type { RabbitColor, Race } from "@/types/types";
 import { Picker } from "@react-native-picker/picker";
 
-import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { colors, races } from "../../../Data/Add/StepTwo";
 import DateBox from "../DateBox";
 
@@ -106,7 +105,6 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   stepContainer: {
-    backgroundColor: "#F6F8F6",
     padding: 20,
     gap: 18,
     minHeight: "100%",

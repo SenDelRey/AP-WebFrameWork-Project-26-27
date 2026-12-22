@@ -44,19 +44,32 @@ const DataProvider = ({ children }: { children: ReactNode }) => {
       setError(null);
 
       const [itemsResult, profileResult] = await Promise.all([
-        supabase.from(ITEM_TABLE).select("*").order("name"),
+        supabase
+          .from(ITEM_TABLE)
+          .select(`
+            *,
+            medical (
+              *,
+              medications (*),
+              vaccinations (*),
+              veterinarian_visits (*)
+            )
+          `)
+          .order("name"),
         supabase.from("profiles").select("*").eq("id", userId).maybeSingle(),
       ]);
 
       if (cancel) return;
 
       if (itemsResult.error) {
+        console.log("Items error:", itemsResult.error.message);
         setError(itemsResult.error.message);
       } else {
         setItems(itemsResult.data);
       }
 
       if (profileResult.error) {
+        console.log("Profile error:", profileResult.error.message);
         setError(profileResult.error.message);
       } else {
         setProfile(profileResult.data);

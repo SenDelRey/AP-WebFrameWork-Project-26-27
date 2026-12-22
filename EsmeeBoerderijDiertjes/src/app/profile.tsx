@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { Text, View, StyleSheet, Image, Pressable, TextInput, Switch, ScrollView, Alert, ActivityIndicator } from "react-native";
+import { Text, View, StyleSheet, Image, Pressable, TextInput, Switch, ScrollView, Alert, ActivityIndicator, ImageBackground } from "react-native";
 import { AuthContext } from "@/Context/AuthContext";
 import { supabase } from "@/lib/supabase";
 import { DataContext } from "@/Context/DataContext";
@@ -67,104 +67,110 @@ export default function Profile() {
   }
 
   return (
-    <ScrollView
+    <ImageBackground
+      source={require("@/assets/images/backgroundOne.png")}
       style={styles.screen}
-      contentContainerStyle={styles.container}
-      showsVerticalScrollIndicator={false}
+      resizeMode="cover"
     >
-      <Text style={styles.pageTitle}>Mijn Profiel</Text>
+      <ScrollView
+        style={styles.scrollView}
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+      >
+        <Text style={styles.pageTitle}>Mijn Profiel</Text>
 
-      <ProfilePictureCard
-        initialImageUrl={avatarUrl}
-        onImageChange={({ uri, base64, ext }) => {
-          if (uri) setAvatarUrl(uri);
-          setAvatarBase64(base64);
-          if (ext) setAvatarExt(ext);
-        }}
-      />
-
-      <View style={styles.formCard}>
-        <View style={styles.inputGroup}>
-          <Text style={styles.label}>Naam</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="voor- achternaam"
-            placeholderTextColor="#94A39B"
-            value={fullName}
-            onChangeText={setFullName}
-          />
-        </View>
-
-        <View style={styles.inputGroup}>
-          <Text style={styles.label}>E-mailadres</Text>
-          <TextInput
-            style={[styles.input, styles.disabledInput]}
-            value={userEmail}
-            editable={false}
-          />
-        </View>
-
-        <View style={styles.inputGroup}>
-          <Text style={styles.label}>Telefoon</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="+32 4xx xx xx xx"
-            placeholderTextColor="#94A39B"
-            keyboardType="phone-pad"
-            value={phone}
-            onChangeText={setPhone}
-          />
-        </View>
-
-        <View style={styles.inputGroup}>
-          <Text style={styles.label}>Naam bedrijf</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="Esmée's Boerderij Diertjes"
-            placeholderTextColor="#94A39B"
-            value={companyName}
-            onChangeText={setCompanyName}
-          />
-        </View>
-      </View>
-
-      <View style={styles.switchCard}>
-        <Text style={styles.switchLabel}>Herinneringen voor vaccinaties</Text>
-        <Switch
-          trackColor={{ false: "#D5DFD9", true: "#4F8A65" }}
-          thumbColor="#FFFFFF"
-          value={vaccineReminders}
-          onValueChange={setVaccineReminders}
+        <ProfilePictureCard
+          initialImageUrl={avatarUrl}
+          onImageChange={({ uri, base64, ext }) => {
+            if (uri) setAvatarUrl(uri);
+            setAvatarBase64(base64);
+            if (ext) setAvatarExt(ext);
+          }}
         />
-      </View>
 
-      <View style={styles.actionsContainer}>
-        <Pressable
-          style={({ pressed }) => [
-            styles.saveBttn,
-            pressed && styles.pressed,
-          ]}
-          onPress={handleSave}
-          disabled={saving}
-        >
-          {saving ? (
-            <ActivityIndicator color="#FFFFFF" />
-          ) : (
-            <Text style={styles.saveBttnText}>Opslaan</Text>
-          )}
-        </Pressable>
+        <View style={styles.formCard}>
+          <View style={styles.inputGroup}>
+            <Text style={styles.label}>Naam</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="voor- achternaam"
+              placeholderTextColor="#94A39B"
+              value={fullName}
+              onChangeText={setFullName}
+            />
+          </View>
 
-        <Pressable
-          style={({ pressed }) => [
-            styles.logoutBttn,
-            pressed && styles.pressed,
-          ]}
-          onPress={signOut}
-        >
-          <Text style={styles.logoutBttnText}>Uitloggen</Text>
-        </Pressable>
-      </View>
-    </ScrollView>
+          <View style={styles.inputGroup}>
+            <Text style={styles.label}>E-mailadres</Text>
+            <TextInput
+              style={[styles.input, styles.disabledInput]}
+              value={userEmail}
+              editable={false}
+            />
+          </View>
+
+          <View style={styles.inputGroup}>
+            <Text style={styles.label}>Telefoon</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="+32 4xx xx xx xx"
+              placeholderTextColor="#94A39B"
+              keyboardType="phone-pad"
+              value={phone}
+              onChangeText={setPhone}
+            />
+          </View>
+
+          <View style={styles.inputGroup}>
+            <Text style={styles.label}>Naam bedrijf</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="Esmée's Boerderij Diertjes"
+              placeholderTextColor="#94A39B"
+              value={companyName}
+              onChangeText={setCompanyName}
+            />
+          </View>
+        </View>
+
+        <View style={styles.switchCard}>
+          <Text style={styles.switchLabel}>Herinneringen voor vaccinaties</Text>
+          <Switch
+            trackColor={{ false: "#D5DFD9", true: "#4F8A65" }}
+            thumbColor="#FFFFFF"
+            value={vaccineReminders}
+            onValueChange={setVaccineReminders}
+          />
+        </View>
+
+        <View style={styles.actionsContainer}>
+          <Pressable
+            style={({ pressed }) => [
+              styles.saveBttn,
+              pressed && styles.pressed,
+            ]}
+            onPress={handleSave}
+            disabled={saving}
+          >
+            {saving ? (
+              <ActivityIndicator color="#FFFFFF" />
+            ) : (
+              <Text style={styles.saveBttnText}>Opslaan</Text>
+            )}
+          </Pressable>
+
+          <Pressable
+            style={({ pressed }) => [
+              styles.logoutBttn,
+              pressed && styles.pressed,
+            ]}
+            onPress={signOut}
+          >
+            <Text style={styles.logoutBttnText}>Uitloggen</Text>
+          </Pressable>
+        </View>
+      </ScrollView>
+    </ImageBackground>
   );
 }
 
@@ -172,6 +178,10 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: "#F6F8F6",
+  },
+  scrollView: {
+    flex: 1,
+    backgroundColor: "transparent",
   },
   center: {
     justifyContent: "center",

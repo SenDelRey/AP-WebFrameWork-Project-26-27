@@ -1,13 +1,14 @@
-import DetailPageHeader from "@/Components/Detail Page/DetailPageHeader";
+import HeaderMedical from "@/Components/Detail Page/HeaderMedical";
 import ModalMeds from "@/Components/Detail Page/MedicalModals/ModalMeds";
 import ModalTreatment from "@/Components/Detail Page/MedicalModals/ModalTreatment";
-import ModalVax from "@/Components/Detail Page/MedicalModals/ModalVax";
+
 import ModalVet from "@/Components/Detail Page/MedicalModals/ModalVet";
+import { NoteCardList } from "@/Components/NoteCardList";
 import { DataContext } from "@/Context/DataContext";
 import { ModalType } from "@/types/types";
 import { useGlobalSearchParams } from "expo-router";
 import { useContext, useState } from "react";
-import { StyleSheet, View, Text, Image, ScrollView, ActivityIndicator, Pressable } from "react-native";
+import { StyleSheet, View, Text, Image, ScrollView, ActivityIndicator, Pressable, ImageBackground } from "react-native";
 
 const Medical = () => {
   const { id } = useGlobalSearchParams<{ id: string }>();
@@ -33,77 +34,57 @@ const Medical = () => {
   const [activeModal, setActiveModal] = useState<ModalType>(false)
 
   return (
-    <View style={styles.container}>
-        <View>
-          <DetailPageHeader id={id} />        
-          <Text style={styles.TitleText}>Medische Gegevens</Text>
-        </View>
+    <ImageBackground
+      source={require("@/assets/images/backgroundOne.png")}
+      style={styles.screen}
+      resizeMode="cover"
+    >
+      <View style={styles.container}>
+          <View>
+            <HeaderMedical id={id}/>        
+            <Text style={styles.TitleText}>Medische Gegevens</Text>
+          </View>
 
-        <View>
-          <Pressable onPress={() => setActiveModal("treatment")}>
-            <View style={styles.card}>
-              <View>
-                <Image style={styles.image}/>
+          <View>
+            <Pressable onPress={() => setActiveModal("treatment")}>
+              <View style={styles.card}>
+                <View style={styles.imageContainer}>
+                  <Image
+                    style={styles.image}
+                    resizeMode="contain"
+                    source={require("@/assets/images/dierenartsbezoek.png")}
+                  />
+                </View>
+                <View style={styles.cardInfo}>
+                  <Text style={styles.TitleText}>Nieuwe Diagnose</Text>
+                  <Text>Eigen- of Dierenarts behandeling</Text>
+                </View>
+                <View style={styles.cardActions}>
+                  <Text style={styles.chevronText}>{"›"}</Text>
+                </View>
               </View>
-              <View style={styles.cardInfo}>
-                <Text style={styles.TitleText}>Nieuwe Diagnose</Text>
-                <Text>date</Text>
-                <Text>Jaarlijkse controle - boolean</Text>
-              </View>
-              <View style={styles.cardActions}>
-                <Text style={styles.chevronText}>{"›"}</Text>
-              </View>
-            </View>
-          </Pressable>
-        </View>
+            </Pressable>
+          </View>
 
-        <View>
-          <Pressable onPress={() => setActiveModal("vax")}>
-            <View style={styles.card}>
-              <View>
-                <Image style={styles.image}/>
-              </View>
-              <View style={styles.cardInfo}>
-                <Text style={styles.TitleText}>Vaccinatie Geschiedenis</Text>
-                <Text>date</Text>
-                <Text>Lijst van vax</Text>
-              </View>
-              <View style={styles.cardActions}>
-                <Text style={styles.chevronText}>{"›"}</Text>
-              </View>
-            </View>
-          </Pressable>
-        </View>
+          <View style={{ flex: 1, marginHorizontal: -20 }}>
+            <NoteCardList singleBunny={id} />
+          </View>
 
-        <View>
-          <Pressable onPress={() => setActiveModal("med")}>
-            <View style={styles.card}>
-              <View>
-                <Image style={styles.image}/>
-              </View>
-              <View style={styles.cardInfo}>
-                <Text style={styles.TitleText}>Medicatie Geschiedenis</Text>
-                <Text>date</Text>
-                <Text>lijst van medicatie</Text>
-              </View>
-              <View style={styles.cardActions}>
-                <Text style={styles.chevronText}>{"›"}</Text>
-              </View>
-            </View>
-          </Pressable>
-        </View>
-
-
-        <ModalTreatment activeModal={activeModal} setActiveModal={setActiveModal} item={item}/>
-        <ModalVet activeModal={activeModal} setActiveModal={setActiveModal} item={item}/>
-        <ModalVax activeModal={activeModal} setActiveModal={setActiveModal} item={item}/>
-        <ModalMeds activeModal={activeModal} setActiveModal={setActiveModal} item={item}/>        
-    </View>
+          <ModalTreatment activeModal={activeModal} setActiveModal={setActiveModal} item={item}/>
+          <ModalVet activeModal={activeModal} setActiveModal={setActiveModal} item={item}/>
+          <ModalMeds activeModal={activeModal} setActiveModal={setActiveModal} item={item}/>        
+      </View>
+    </ImageBackground>
   );
 };
 
 const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: "#F6F8F6",
+  },
   container: {
+    flex: 1,
     padding: 20,
     paddingBottom: 40,
     gap: 16,
@@ -133,11 +114,18 @@ const styles = StyleSheet.create({
     elevation: 2,
     gap: 14,
   },
-  image: {
+  imageContainer: {
     width: 72,
     height: 72,
     borderRadius: 14,
     backgroundColor: "#EDF3EF",
+    padding: 10, // increase to 12–16 if you want more space around the icon
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  image: {
+    width: "100%",
+    height: "100%",
   },
   cardInfo: {
     flex: 1,

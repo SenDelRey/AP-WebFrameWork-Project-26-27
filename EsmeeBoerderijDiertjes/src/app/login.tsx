@@ -1,7 +1,7 @@
 
 import { AuthContext } from "@/Context/AuthContext";
 import { useContext, useState } from "react";
-import { Text, View, StyleSheet, Image, TextInput, Pressable } from "react-native";
+import { Text, View, StyleSheet, Image, TextInput, Pressable, ImageBackground } from "react-native";
 
 const LoginImage = () => {
   return (
@@ -34,66 +34,76 @@ const Login = () => {
   };
 
   return (
-    <View style={styles.container}>
-      <LoginImage />
-      <Text style={styles.title}>Esmée's Boerderij Diertjes</Text>
+    <ImageBackground
+      source={require("@/assets/images/backgroundOne.png")}
+      style={styles.screen}
+      resizeMode="cover"
+    >
+      <View style={styles.container}>
+        <LoginImage />
+        <Text style={styles.title}>Esmée's Boerderij Diertjes</Text>
 
-      <View style={styles.formWrapper}>
-        <View style={styles.inputGroup}>
-          <Text style={styles.label}>E-mailadres</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="naam@voorbeeld.be"
-            keyboardType="email-address"
-            autoCapitalize="none"
-            value={email}
-            onChangeText={(t) => setEmail(t)}
-          />
-        </View>
-
-        <View style={styles.inputGroup}>
-          <Text style={styles.label}>Wachtwoord</Text>
-          <View style={styles.passwordContainer}>
+        <View style={styles.formWrapper}>
+          <View style={styles.inputGroup}>
+            <Text style={styles.label}>E-mailadres</Text>
             <TextInput
-              style={styles.passwordInput}
-              placeholder="********"
-              secureTextEntry={!showPassword}
-              value={password}
-              onChangeText={(t) => setPassword(t)}
+              style={styles.input}
+              placeholder="naam@voorbeeld.be"
+              keyboardType="email-address"
+              autoCapitalize="none"
+              value={email}
+              onChangeText={(t) => setEmail(t)}
             />
-            <Pressable onPress={() => setShowPassword((prev) => !prev)}>
-              <Text style={styles.showText}>{showPassword ? "hide" : "show"}</Text>
-            </Pressable>
           </View>
 
-          <Pressable style={styles.forgotPasswordBttn}>
-            <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
+          <View style={styles.inputGroup}>
+            <Text style={styles.label}>Wachtwoord</Text>
+            <View style={styles.passwordContainer}>
+              <TextInput
+                style={styles.passwordInput}
+                placeholder="********"
+                secureTextEntry={!showPassword}
+                value={password}
+                onChangeText={(t) => setPassword(t)}
+              />
+              <Pressable onPress={() => setShowPassword((prev) => !prev)}>
+                <Text style={styles.showText}>{showPassword ? "hide" : "show"}</Text>
+              </Pressable>
+            </View>
+
+            <Pressable style={styles.forgotPasswordBttn}>
+              <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
+            </Pressable>
+          </View>
+        </View>
+
+        <Pressable style={styles.loginBttn} onPress={onSignIn} disabled={busy}>
+          <Text style={styles.loginBttnText}>Login</Text>
+        </Pressable>
+
+        <View style={styles.registerRow}>
+          <Text>Nog geen account?</Text>
+          <Pressable onPress={onSignUp} disabled={busy}>
+            <Text style={styles.registerText}>Registreren</Text>
           </Pressable>
         </View>
+        {error && <Text style={styles.error}>{error}</Text>}
       </View>
-
-      <Pressable style={styles.loginBttn} onPress={onSignIn} disabled={busy}>
-        <Text style={styles.loginBttnText}>Login</Text>
-      </Pressable>
-
-      <View style={styles.registerRow}>
-        <Text>Nog geen account?</Text>
-        <Pressable onPress={onSignUp} disabled={busy}>
-          <Text style={styles.registerText}>Registreren</Text>
-        </Pressable>
-      </View>
-      {error && <Text style={styles.error}>{error}</Text>}
-    </View>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: "#F6F8F6",
+  },
   container: {
     flex: 1,
     alignItems: "center",
-    justifyContent: "flex-start",
-    paddingTop: 60,
+    justifyContent: "center",
     paddingHorizontal: 24,
+    paddingVertical: 24,
     gap: 16,
   },
   loginImage: {

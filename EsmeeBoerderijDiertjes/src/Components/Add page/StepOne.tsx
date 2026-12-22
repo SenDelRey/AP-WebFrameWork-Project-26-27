@@ -46,15 +46,15 @@ const StepOne = ({setStep, onImageChange, gender, name, setGender, setName} : St
         <Text style={styles.fieldLabel}>Geslacht</Text>
         <View style={styles.genderRow}>
           <Pressable
-            style={[styles.genderButton, gender === "Female" && styles.genderButtonSelected]}
-            onPress={() => setGender("Female")}
+            style={[styles.genderButton, gender === "Voedster" && styles.genderButtonSelected]}
+            onPress={() => setGender("Voedster")}
           >
             <Image source={require("@/assets/images/voedster.png")} style={styles.genderPhoto} />
           </Pressable>
 
           <Pressable
-            style={[styles.genderButton, gender === "Male" && styles.genderButtonSelected]}
-            onPress={() => setGender("Male")}
+            style={[styles.genderButton, gender === "Ram" && styles.genderButtonSelected]}
+            onPress={() => setGender("Ram")}
           >
             <Image source={require("@/assets/images/ram.png")} style={styles.genderPhoto} />
           </Pressable>
@@ -78,10 +78,9 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   stepContainer: {
-    backgroundColor: "#F6F8F6",
+    width: "100%",
     padding: 20,
     gap: 18,
-    minHeight: "100%",
   },
   progressRow: {
     flexDirection: "row",

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View, Alert, } from "react-native";
+import { View, Alert, ImageBackground, ScrollView, } from "react-native";
 import { useRouter } from "expo-router";
 import { useAddBunny } from "@/Hooks/addBunny";
 
@@ -12,7 +12,7 @@ export default function AddBunny() {
   const [step, setStep] = useState<number>(1);
 
   const [name, setName] = useState("");
-  const [gender, setGender] = useState<Gender>("Female"); 
+  const [gender, setGender] = useState<Gender>("Voedster"); 
   const [imageBase64, setImage64] = useState<string | null>(null);
   const [imageExt, setImageExt] = useState<string | undefined>(undefined);
 
@@ -23,7 +23,7 @@ export default function AddBunny() {
 
   const { saveBunny, uploading } = useAddBunny();
 
-const handleSave = async () => {
+  const handleSave = async () => {
     if (!gender || !race || !color || !birth) {
     Alert.alert("Ontbrekende gegevens", "Vul alle verplichte velden in.");
     return;
@@ -57,13 +57,46 @@ const handleSave = async () => {
     }
   };
 
-  return (
-    <View>
-      {
-        step === 1 ? <StepOne setStep={setStep} onImageChange={({ base64, ext }) => {setImage64(base64); setImageExt(base64 ? ext : undefined);}}
-          gender={gender} name={name} setGender={setGender} setName={setName}
-        /> : <StepTwo setStep={setStep} birth={birth} color={color} race={race} registrationNumber={registrationNumber} setBirth={setBirth} setColor={setColor} setRace={setRace} setRegistrationNumber={setRegistrationNumber} onSave={handleSave} uploading={uploading}/>
-      }
-    </View>
-  )
+return (
+    <ImageBackground
+      source={require("@/assets/images/backgroundOne.png")}
+      style={{ flex: 1, backgroundColor: "#F6F8F6" }}
+      resizeMode="cover"
+    >
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={{ flexGrow: 1 }}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        {step === 1 ? (
+          <StepOne
+            setStep={setStep}
+            onImageChange={({ base64, ext }) => {
+              setImage64(base64);
+              setImageExt(base64 ? ext : undefined);
+            }}
+            gender={gender}
+            name={name}
+            setGender={setGender}
+            setName={setName}
+          />
+        ) : (
+          <StepTwo
+            setStep={setStep}
+            birth={birth}
+            color={color}
+            race={race}
+            registrationNumber={registrationNumber}
+            setBirth={setBirth}
+            setColor={setColor}
+            setRace={setRace}
+            setRegistrationNumber={setRegistrationNumber}
+            onSave={handleSave}
+            uploading={uploading}
+          />
+        )}
+      </ScrollView>
+    </ImageBackground>
+  );
 }

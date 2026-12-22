@@ -1,7 +1,7 @@
 import { DataContext } from "@/Context/DataContext";
 import { Link } from "expo-router";
 import { useContext, useState } from "react";
-import { View, StyleSheet, Pressable, Text, Image, TextInput, FlatList } from "react-native";
+import { View, StyleSheet, Pressable, Text, Image, TextInput, FlatList, ImageBackground } from "react-native";
 
 export default function IndexBunnyPage() {
     const [filter, setFilter] = useState<string>("");
@@ -16,68 +16,77 @@ export default function IndexBunnyPage() {
     });
 
   return (
-    <View style={styles.container}>
-        <View style={styles.header}>
-            <Text style={styles.title}>Mijn Konijnen</Text>
-            <Link href={"/bunnies/add"} asChild><Pressable style={styles.addButton}><Text style={styles.addButtonText}>Toevoegen</Text></Pressable></Link>
-        </View>
-        <View style={styles.searchContainer}>
-            <Image source={require("@/assets/images/lookingGlass.jpg")}
-                style={styles.searchIcon}></Image>
-            <TextInput style={styles.searchInput} placeholder="Zoek een konijn..." value={filter} onChangeText={(t) => setFilter(t)}></TextInput>
-        </View>
-      
-        {
-            error && <View style={styles.errorBox}><Text style={styles.errorText}>{error}</Text></View>
-        }
+    <ImageBackground
+      source={require("@/assets/images/backgroundOne.png")}
+      style={styles.screen}
+      resizeMode="cover"
+    >
+      <View style={styles.container}>
+          <View style={styles.header}>
+              <Text style={styles.title}>Mijn Konijnen</Text>
+              <Link href={"/bunnies/add"} asChild><Pressable style={styles.addButton}><Text style={styles.addButtonText}>Toevoegen</Text></Pressable></Link>
+          </View>
+          <View style={styles.searchContainer}>
+              <Image source={require("@/assets/images/lookingGlass.jpg")}
+                  style={styles.searchIcon}></Image>
+              <TextInput style={styles.searchInput} placeholder="Zoek een konijn..." value={filter} onChangeText={(t) => setFilter(t)}></TextInput>
+          </View>
+        
+          {
+              error && <View style={styles.errorBox}><Text style={styles.errorText}>{error}</Text></View>
+          }
 
-        <FlatList
-            style={styles.list}
-            contentContainerStyle={styles.listContent}
-            data={filteredItems}
-            keyExtractor={(item) => item.id.toString()}
-            refreshing={loading}
-            onRefresh={reload}
-            renderItem={({item}) => (
+          <FlatList
+              style={styles.list}
+              contentContainerStyle={styles.listContent}
+              data={filteredItems}
+              keyExtractor={(item) => item.id.toString()}
+              refreshing={loading}
+              onRefresh={reload}
+              renderItem={({item}) => (
                 <View>
-                    <Link href={{ pathname: "/bunnies/[id]", params: { id: item.id } }} asChild>
-                        <Pressable style={styles.card}>
-                                  <Image
-                                    source={
-                                      item.image_url
-                                        ? { uri: item.image_url }
-                                        : require("@/assets/images/placeholder.jpg")
-                                    }
-                                    style={styles.image}
-                                    resizeMode="cover"
-                                  />
-                            <View style={styles.cardInfo}>
-                                <View style={styles.nameRow}>
-                                    <Text style={styles.nameText}>{item.name}</Text>
-                                    <Text style={styles.genderText}>{item.gender === "Male" ? "♂" : "♀"}</Text>
-                                </View>                                
-                                <Text style={styles.raceText}>{item.race}</Text>
-                                <Text style={styles.ageText}>{item.age} jaar</Text>
-                            </View>
-                            <View style={styles.cardActions}>
-                                <Pressable style={styles.actionPressable}>
-                                    <Text style={styles.favText}>Fav</Text>
-                                    <Text style={styles.chevronText}>{"›"}</Text>
-                                </Pressable>
-                            </View>
-                        </Pressable>
-                    </Link>              
+                  <Link href={{ pathname: "/bunnies/[id]", params: { id: item.id } }} asChild>
+                    <Pressable style={styles.card}>
+                        <Image
+                          source={
+                            item.image_url
+                              ? { uri: item.image_url }
+                              : require("@/assets/images/placeholder.jpg")
+                          }
+                          style={styles.image}
+                          resizeMode="cover"
+                        />
+                        <View style={styles.cardInfo}>
+                            <View style={styles.nameRow}>
+                                <Text style={styles.nameText}>{item.name}</Text>
+                                <Text style={styles.genderText}>{item.gender === "Ram" ? "♂" : "♀"}</Text>
+                            </View>                                
+                            <Text style={styles.raceText}>{item.race}</Text>
+                            <Text style={styles.ageText}>{item.age} jaar</Text>
+                        </View>
+                        <View style={styles.cardActions}>
+                            <Pressable style={styles.actionPressable}>
+                                <Text style={styles.favText}>Fav</Text>
+                                <Text style={styles.chevronText}>{"›"}</Text>
+                            </Pressable>
+                        </View>
+                    </Pressable>
+                  </Link>              
                 </View>
-            )}
-        />
-    </View>
+              )}
+          />
+      </View>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
     backgroundColor: "#F6F8F6",
+  },
+  container: {
+    flex: 1,
     paddingTop: 28,
     paddingHorizontal: 20,
   },

@@ -18,7 +18,7 @@ const RootNavigator = () => {
   return (
     <Stack>
       <Stack.Protected guard={session === null}>
-        <Stack.Screen name="login" options={{ title: "Inloggen" }} />
+        <Stack.Screen name="login" options={{ headerShown: false }} />
       </Stack.Protected>
 
       <Stack.Protected guard={session !== null}>

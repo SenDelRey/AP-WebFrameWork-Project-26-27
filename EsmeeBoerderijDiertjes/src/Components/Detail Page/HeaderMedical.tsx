@@ -3,11 +3,11 @@ import { Bunny } from "@/types/types";
 import { useContext } from "react";
 import { View, ActivityIndicator, StyleSheet, Image, Text } from "react-native";
 
-interface DetailPageHeaderProps {
+interface HeaderMedicalProps {
   id: string
 }
 
-const DetailPageHeader = ({id} : DetailPageHeaderProps) => {
+const HeaderMedical = ({id} : HeaderMedicalProps) => {
   const { items, loading } = useContext(DataContext);
   const item = items.find((bunny : Bunny) => String(bunny.id) === String(id));
 
@@ -42,7 +42,7 @@ const DetailPageHeader = ({id} : DetailPageHeaderProps) => {
           <View style={styles.nameRow}>
             <Text style={styles.title}>{item.name}</Text>
             <Text style={styles.genderSymbol}>
-              {item.gender === "Male" ? "♂" : "♀"}
+              {item.gender === "Ram" ? "♂" : "♀"}
             </Text>
           </View>
           <Text style={styles.subText}>{item.race}</Text>
@@ -142,4 +142,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default DetailPageHeader;
+export default HeaderMedical;

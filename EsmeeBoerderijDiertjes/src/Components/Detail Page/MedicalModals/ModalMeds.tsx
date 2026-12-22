@@ -7,6 +7,7 @@ import { Modal, Pressable, StyleSheet, View, Text, Image, TextInput } from "reac
 import { useMedicalRecords } from "@/Hooks/addMedical";
 import { supabase } from "@/lib/supabase";
 import MedPicker from "./MedPicker";
+import WeightButtons from "@/Components/WeightButtons";
 
 
 export interface ModalVetProps {
@@ -123,21 +124,7 @@ const formatDate = (d: Date | null, fallback: string) =>
               <View style={styles.weightRow}>
                 <Text style={styles.weightUnit}>Gewicht (kg)</Text>
                 <View style={styles.stepper}>
-                  <Pressable
-                    style={styles.stepButton}
-                    onPress={() => setWeight((prev) => Math.max(0, Math.round((prev - 0.1) * 10) / 10))}
-                  >
-                    <Text style={styles.stepButtonText}>-</Text>
-                  </Pressable>
-
-                  <Text style={styles.weightValue}>{weight.toFixed(1)} kg</Text>
-
-                  <Pressable
-                    style={styles.stepButton}
-                    onPress={() => setWeight((prev) => Math.round((prev + 0.1) * 10) / 10)}
-                  >
-                    <Text style={styles.stepButtonText}>+</Text>
-                  </Pressable>
+                  <WeightButtons setWeight={setWeight} weight={weight}/>
                 </View>
               </View>
             </View>

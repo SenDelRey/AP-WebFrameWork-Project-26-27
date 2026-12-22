@@ -36,7 +36,7 @@ const ModalTreatment = ({ activeModal, setActiveModal, item }: ModalVetProps) =>
 
           <View style={styles.optionsList}>
             <Pressable style={styles.card} onPress={() => setActiveModal("med")}>
-              <Image style={[styles.icon, styles.blueIcon]} />
+              <Image style={[styles.icon, styles.blueIcon]} source={require("@/assets/images/medicatie.png")}/>
               <View style={styles.cardText}>
                 <Text style={styles.cardTitle}>Eigen Controle</Text>
                 <Text style={styles.cardSubtitle}>
@@ -47,7 +47,7 @@ const ModalTreatment = ({ activeModal, setActiveModal, item }: ModalVetProps) =>
             </Pressable>
 
             <Pressable style={styles.card} onPress={() => setActiveModal("vet")}>
-              <Image style={[styles.icon, styles.greenIcon]} />
+              <Image style={[styles.icon, styles.greenIcon]} source={require("@/assets/images/vaccinatie.png")}/>
               <View style={styles.cardText}>
                 <Text style={styles.cardTitle}>Dierenarts controle</Text>
                 <Text style={styles.cardSubtitle}>Vaccinatie of varia</Text>

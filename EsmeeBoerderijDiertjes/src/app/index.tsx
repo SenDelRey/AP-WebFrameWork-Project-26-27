@@ -1,5 +1,5 @@
 import { Link } from "expo-router";
-import { Text, View, StyleSheet, Image, Pressable, ScrollView } from "react-native";
+import { Text, View, StyleSheet, Image, ImageBackground, Pressable, ScrollView } from "react-native";
 import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "@/Context/AuthContext";
 import { DataContext } from "@/Context/DataContext";
@@ -20,11 +20,16 @@ export default function Index() {
   const displayName = profileName || session?.user.email?.split("@")[0] || "gebruiker";
 
   return (
-    <ScrollView
+    <ImageBackground
+      source={require("@/assets/images/backgroundOne.png")}
       style={styles.screen}
-      contentContainerStyle={styles.container}
-      showsVerticalScrollIndicator={false}
+      resizeMode="cover"
     >
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+      >
 
       <View style={styles.header}>
         <View style={styles.headerTextGroup}>
@@ -44,7 +49,7 @@ export default function Index() {
 
       <View style={styles.bannerWrapper}>
         <Image
-          source={require("@/assets/images/placeholder.jpg")}
+          source={require("@/assets/images/banner.png")}
           style={styles.ProfileBanner}
           resizeMode="cover"
         />
@@ -53,7 +58,7 @@ export default function Index() {
       <Link href="/bunnies" asChild>
         <Pressable style={styles.CardStyle}>
           <Image
-            source={require("@/assets/images/placeholder.jpg")}
+            source={require("@/assets/images/konijnen.png")}
             style={styles.CardImage}
             resizeMode="cover"
           />
@@ -70,7 +75,7 @@ export default function Index() {
       <Link href="/notes" style={styles.cardLink}>
         <View style={styles.CardStyle}>
           <Image
-            source={require("@/assets/images/placeholder.jpg")}
+            source={require("@/assets/images/notities.png")}
             style={styles.CardImage}
             resizeMode="cover"
           />
@@ -104,7 +109,8 @@ export default function Index() {
           </View>
         </View>
       </Link>
-    </ScrollView>
+      </ScrollView>
+    </ImageBackground>
   );
 }
 
@@ -112,6 +118,9 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: "#F6F8F6",
+  },
+  scroll: {
+    flex: 1,
   },
   container: {
     paddingHorizontal: 22,
