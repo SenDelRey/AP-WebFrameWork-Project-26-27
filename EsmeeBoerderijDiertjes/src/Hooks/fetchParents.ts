@@ -9,6 +9,7 @@ export const useBunnyParents = (bunnyId?: string) => {
 
   const fetchParents = useCallback(async () => {
     if (!bunnyId) {
+      console.log("[useBunnyParents] Bailed out: bunnyId is", bunnyId);
       setParents([]);
       setLoading(false);
       return;
@@ -21,6 +22,8 @@ export const useBunnyParents = (bunnyId?: string) => {
       .from("bunny_parents")
       .select("*")
       .eq("bunny_id", bunnyId);
+
+    console.log("[useBunnyParents]", { bunnyId, data, fetchError });
 
     if (fetchError) {
       setError(fetchError.message);
@@ -36,8 +39,12 @@ export const useBunnyParents = (bunnyId?: string) => {
     fetchParents();
   }, [fetchParents]);
 
-  const dad = parents.find((p) => p.gender === "Ram") ?? null;
-  const mom = parents.find((p) => p.gender === "Voedster") ?? null;
+  const normalizeGender = (gender?: string | null) =>
+    gender?.trim().toLowerCase() ?? "";
+
+  const dad = parents.find((p) => normalizeGender(p.gender) === "ram") ?? null;
+  const mom =
+    parents.find((p) => normalizeGender(p.gender) === "voedster") ?? null;
 
   return {
     parents,
